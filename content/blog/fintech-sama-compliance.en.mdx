@@ -1,14 +1,14 @@
 ---
-{"slug":"fintech-sama-compliance","title":"Fintech in Saudi Arabia: The SAMA Framework","excerpt":"Building a fintech product in Saudi Arabia — the regulatory sandbox, open banking licensing, and technical requirements.","categories":["compliance"],"keywords":["fintech Saudi","SAMA","open banking","regulatory sandbox","payment licensing"],"date":"2026-08-15","dateModified":"2026-11-17","summary":["A Saudi fintech that holds or moves customers' money, initiates payments, reads bank account data or offers Buy Now Pay Later needs authorisation from the Saudi Central Bank (SAMA), while securities-related products such as equity crowdfunding or robo-advice go through the Capital Market Authority's FinTech Lab instead.","SAMA licenses payment companies in four categories (Micro and Major Electronic Money Institution, Micro and Major Payment Institution) through an in-principle approval followed by a licence, and aims to give its decision within 90 calendar days of confirming an application is complete.","SAMA's Regulatory Sandbox is always open, aims to answer an initial application within 60 business days, and runs live tests for 6 to 12 months; SAMA announced on 26 March 2026 that it had started licensing fintechs to provide open banking services.","SAMA-supervised entities must meet the SAMA Cyber Security Framework at maturity level 3 or higher, on top of the Personal Data Protection Law."],"sources":[{"title":"SAMA Rulebook: Guidelines to Apply for Payment Service Providers License","url":"https://rulebook.sama.gov.sa/en/node/10951"},{"title":"SAMA Rulebook: SAMA Regulatory Sandbox Framework","url":"https://rulebook.sama.gov.sa/en/entiresection/1368"},{"title":"SAMA: SAMA Commences Licensing of Fintech Companies to Provide Open Banking Services (26 March 2026)","url":"https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news-1135.aspx"},{"title":"SAMA Rulebook: Cyber Security Framework","url":"https://rulebook.sama.gov.sa/en/cyber-security-framework-2"},{"title":"Capital Market Authority: FinTech Lab","url":"https://cma.gov.sa/en/Market/fintech/Pages/default.aspx"}]}
+{"slug":"fintech-sama-compliance","title":"SAMA Frameworks and Fintech Compliance: A Developer's Guide","seoTitle":"SAMA Frameworks & Fintech Compliance: Developer Guide","excerpt":"Which SAMA frameworks apply to your fintech, the cyber security maturity levels, lending licences, AML duties, and what \"SAMA-compliant software\" really means.","categories":["compliance"],"keywords":["SAMA framework","SAMA Cyber Security Framework","SAMA compliance","SAMA compliant software","fintech Saudi","open banking","regulatory sandbox","fintech lending licence"],"date":"2026-08-15","dateModified":"2026-12-07","summary":["A Saudi fintech that holds or moves customers' money, initiates payments, reads bank account data or offers Buy Now Pay Later needs authorisation from the Saudi Central Bank (SAMA), while securities-related products such as equity crowdfunding or robo-advice go through the Capital Market Authority's FinTech Lab instead.","SAMA's Regulatory Sandbox is always open, aims to answer an initial application within 60 business days, and runs live tests for 6 to 12 months; SAMA announced on 26 March 2026 that it had started licensing fintechs to provide open banking services.","SAMA's frameworks bind the institution, not the software: licensed entities must meet the Cyber Security Framework at maturity level 3 or higher, new entities and sandbox participants the Cyber Resilience Fundamental Requirements, and e-wallet and lending apps the Minimum Verification Controls for onboarding, devices and OTPs.","Lending needs a SAMA finance company licence under the Finance Companies Control Law, and the Anti-Money Laundering Law requires risk-based due diligence, ongoing transaction monitoring and records kept for at least ten years."],"sources":[{"title":"SAMA Rulebook: Guidelines to Apply for Payment Service Providers License","url":"https://rulebook.sama.gov.sa/en/node/10951"},{"title":"SAMA Rulebook: SAMA Regulatory Sandbox Framework","url":"https://rulebook.sama.gov.sa/en/entiresection/1368"},{"title":"SAMA: SAMA Commences Licensing of Fintech Companies to Provide Open Banking Services (26 March 2026)","url":"https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news-1135.aspx"},{"title":"SAMA Rulebook: Cyber Security Framework","url":"https://rulebook.sama.gov.sa/en/cyber-security-framework-2"},{"title":"Capital Market Authority: FinTech Lab","url":"https://cma.gov.sa/en/Market/fintech/Pages/default.aspx"},{"title":"SAMA Rulebook: Cyber Resilience Fundamental Requirements (CRFR)","url":"https://rulebook.sama.gov.sa/en/cyber-resilience-fundamental-requirements-crfr-1"},{"title":"SAMA Rulebook: Minimum Verification Controls","url":"https://rulebook.sama.gov.sa/en/minimum-verification-controls-0"},{"title":"SAMA Rulebook: Finance Companies Control Law","url":"https://rulebook.sama.gov.sa/en/node/1023"},{"title":"SAMA Rulebook: Anti-Money Laundering Law","url":"https://rulebook.sama.gov.sa/en/anti-money-laundering-law"},{"title":"SAMA Rulebook: Counter-Fraud Fundamental Requirements","url":"https://rulebook.sama.gov.sa/en/counter-fraud-fundamental-requirements"}]}
 ---
 
-# Fintech in Saudi Arabia: The Central Bank Framework for Developers
+# SAMA Frameworks and Fintech Compliance: A Developer's Guide
 
-If your product holds customers' money, moves it for merchants, initiates payments, reads bank account data or offers Buy Now Pay Later, it needs authorisation from the **Saudi Central Bank (SAMA)** before launch. If it deals in securities instead, such as equity crowdfunding or robo-advice, the **Capital Market Authority (CMA)** is your regulator, through its FinTech Lab. The timelines are published: SAMA aims to decide a complete payment licence application within **90 calendar days**, and its Regulatory Sandbox runs live tests for **6 to 12 months**.
+If your product holds customers' money, moves it for merchants, initiates payments, reads bank account data, lends or offers Buy Now Pay Later, it needs authorisation from the **Saudi Central Bank (SAMA)** before launch. If it deals in securities instead, such as equity crowdfunding or robo-advice, the **Capital Market Authority (CMA)** is your regulator, through its FinTech Lab. The timelines are published: SAMA aims to decide a complete payment licence application within **90 calendar days**, and its Regulatory Sandbox runs live tests for **6 to 12 months**.
 
-This guide maps those routes and explains what each means for the technical build.
+This guide maps those routes, explains which of SAMA's frameworks apply to you, and what each one means for the technical build.
 
-> Written from an engineering perspective, not legal advice. Current as of November 2026.
+> Written from an engineering perspective, not legal advice. Current as of December 2026.
 
 SAMA authorisation sits on top of data protection law, not in place of it. For the obligations that apply in every sector, see the [Gulf regulatory compliance guide](/en/blog/gulf-compliance-guide). Confirm your regulatory status with a specialist advisor and with the regulator before you commit budget.
 
@@ -22,6 +22,7 @@ SAMA authorisation sits on top of data protection law, not in place of it. For t
 | Holds stored value (e-wallet) | SAMA | Electronic Money Institution licence (Micro or Major) |
 | Accepts or moves payments for others without issuing e-money | SAMA | Payment Institution licence (Micro or Major) |
 | Reads bank account data or initiates payments from a bank account | SAMA | Open banking licensing |
+| Lends money, offers consumer or SME finance, or runs debt-based crowdfunding | SAMA | Finance company licence |
 | Buy Now Pay Later | SAMA | BNPL company licence |
 | A new model SAMA's current rules do not cover | SAMA | Regulatory Sandbox |
 | Securities activity (equity crowdfunding, robo-advice) | CMA | FinTech Experimental Permit through the FinTech Lab |
@@ -29,6 +30,58 @@ SAMA authorisation sits on top of data protection law, not in place of it. For t
 **The practical rule:** if your product touches other people's money or banking data, assume it is regulated until an advisor confirms otherwise.
 
 The licence decides the architecture: what you may store, which providers you must use, and which controls are audited. That is why the regulatory track should start alongside design, and why our [mobile app team](/en/services/mobile-apps) asks the licensing question before quoting a fintech build.
+
+---
+
+## SAMA's frameworks: which ones apply to you
+
+"The SAMA framework" is not one document. SAMA's rulebook holds several frameworks, and each one states the sectors it applies to:
+
+| Framework | Issued | Applies to | What it asks of the software |
+|---|---|---|---|
+| [Cyber Security Framework](https://rulebook.sama.gov.sa/en/cyber-security-framework-2) | May 2017 | Banks, finance companies, payment service providers, credit bureaus, sandbox participants | Controls at maturity level 3 or higher: a secure development life cycle, multi-factor authentication, annual penetration tests of customer-facing services |
+| [Cyber Resilience Fundamental Requirements](https://rulebook.sama.gov.sa/en/cyber-resilience-fundamental-requirements-crfr-1) (CRFR) | January 2022 | Entities entering the sandbox or seeking a licence in finance, payments or money exchange | A prioritised control set, listed below |
+| [Minimum Verification Controls](https://rulebook.sama.gov.sa/en/minimum-verification-controls-0) | April 2022 | E-wallets, lending, crowdfunding and other fintech models | Onboarding, device and OTP rules, listed below |
+| [Business Continuity Management Framework](https://rulebook.sama.gov.sa/en/business-continuity-management-framework-1) | February 2017 | Banks, finance companies, payment service providers, credit bureaus | Continuity and disaster recovery plans, tested |
+| [IT Governance Framework](https://rulebook.sama.gov.sa/en/information-technology-governance-framework) | November 2021 | Banks, credit bureaus | Governance and maturity of IT controls |
+| [Counter-Fraud Framework](https://rulebook.sama.gov.sa/en/counter-fraud-framework-0) | October 2022 | Banks | Fraud prevention, detection and response |
+| [Counter-Fraud Fundamental Requirements](https://rulebook.sama.gov.sa/en/counter-fraud-fundamental-requirements) | In force 13 April 2026 | Institutions SAMA notifies; one chapter is mandatory for e-money, account information, digital payments, credit cards, microfinance and BNPL | Real-time fraud detection, and the ability to freeze accounts and block transactions |
+
+The Open Banking and Regulatory Sandbox frameworks are covered in their own sections below.
+
+### Maturity levels in the Cyber Security Framework
+
+The Cyber Security Framework measures each control on a six-level maturity model. Institutions run a periodic self-assessment against a questionnaire, which SAMA reviews and audits.
+
+| Level | Name | What it looks like |
+|---|---|---|
+| 0 | Non-existent | No control and no documentation |
+| 1 | Ad-hoc | Controls partly defined, applied inconsistently |
+| 2 | Repeatable but informal | A standard practice exists, but it is not written down or approved |
+| 3 | Structured and formalised | Policies, standards and procedures are approved, implemented and monitored, and you can demonstrate them |
+| 4 | Managed and measurable | Effectiveness is measured against key risk indicators and improved |
+| 5 | Adaptive | Continuous improvement, integrated with enterprise risk management |
+
+SAMA expects **level 3 or higher**, and you must meet every criterion of the levels below a level before you can claim it. For a development team, level 3 means the controls exist as approved documents and that evidence (logs, reviews, test reports) shows they are followed.
+
+### If you are new: CRFR and the Minimum Verification Controls
+
+The CRFR exists because new entities lack the resources for the full framework on day one. It is not optional: if you cannot demonstrate compliance, SAMA can refuse your sandbox graduation or licence. After licensing, the full Cyber Security Framework and continuity framework apply. Controls that land directly on the build:
+
+- **Penetration testing at least twice a year**, and after any major change.
+- **A secure development life cycle plus app shielding:** code obfuscation, white-box cryptography and anti-tampering.
+- **Security logs kept for at least one year** and fed into a SIEM, with continuous monitoring.
+- **Sessions time out after no more than 5 minutes** of inactivity.
+- **Accounts lock after three wrong passwords.**
+
+The Minimum Verification Controls add rules for the app itself:
+
+- **One phone number or National ID per app**, with phone ownership matched to the user's name and ID through a trusted party (the controls name Tahaqaq), and an OTP at registration.
+- **E-wallet registration** authenticated through the National Single Sign-On (NSSO).
+- **One device per account.** Otherwise, an OTP at every login and no concurrent sessions.
+- **No installation on rooted or jailbroken devices**, and distribution through official app stores only.
+- **Multi-factor authentication at every login**, an OTP for a first transfer to each beneficiary and for password resets, and an SMS for every transaction and account change.
+- **For lending apps:** checks that the receiving IBAN belongs to the borrower, a licensed digital signature provider, promissory notes created through a national trusted party such as Nafith, and a call to the customer to confirm the loan.
 
 ---
 
@@ -44,6 +97,22 @@ SAMA's [Guidelines to Apply for Payment Service Providers License](https://ruleb
 The process has two stages. **In-principle approval** comes first and lets you complete pre-licensing steps such as commercial registration with the Ministry of Commerce. The **licensing stage** follows, and you can start the activity only after it. SAMA states it will notify its decision in writing **within 90 calendar days** of telling you the application is complete, and will give a revised estimate if it needs longer.
 
 If you do not want to hold a licence, the common alternative is to integrate with a SAMA-licensed payment provider that handles the regulated side while you build the product layer. Verifying that the provider is licensed is your responsibility. See our [Gulf payment gateways guide](/en/blog/gulf-payment-gateways).
+
+---
+
+## Lending and financing: the Finance Companies Control Law
+
+Lending is licensed under the [Finance Companies Control Law](https://rulebook.sama.gov.sa/en/node/1023) (Royal Decree M/51, 2012). Article 4 is strict: no one may engage in a finance activity without a licence, and an unlicensed company may not suggest, explicitly or implicitly, that it does, including in its advertising.
+
+SAMA licenses **joint stock** finance companies for one or more [activities](https://rulebook.sama.gov.sa/en/types-licenses-1), including consumer finance, microfinance, **consumer microfinance using financial technology**, SME finance, finance lease, credit card finance and **debt-based crowdfunding**. **Finance aggregator services** are licensed separately, as a finance support activity. A licence lasts five years, and the company must start its activity within one year of receiving it.
+
+**How SAMA approval affects a financing service:**
+
+- **Whether you can launch.** Without a licence, you cannot lend or even market lending.
+- **Company structure.** You need a joint stock company with the capital SAMA requires.
+- **The build.** Lending apps fall under the Minimum Verification Controls above (IBAN ownership, digital signature, promissory notes, confirmation calls). Microfinance and credit cards fall under the fraud requirements below.
+
+If you only want to offer finance inside your product, partner with a licensed finance company or aggregator instead of lending yourself.
 
 ---
 
@@ -77,13 +146,13 @@ On **26 March 2026**, SAMA [announced that it had started licensing fintech comp
 
 ## Securities products: the CMA's FinTech Lab
 
-SAMA does not regulate everything. The [CMA's FinTech Lab](https://cma.gov.sa/en/Market/fintech/Pages/default.aspx), launched in 2018, lets firms test financial products and services **related to securities activities** under a FinTech Experimental Permit. Applications are accepted all year and reviewed under the CMA's Financial Technology Experimental Permit Instructions. The CMA has granted these permits for equity crowdfunding platforms ([Mekyal, July 2020](https://cma.gov.sa/en/MediaCenter/NEWS/Pages/CMA_N_2756.aspx)) and robo-advisory services ([Sarwa, January 2021](https://cma.gov.sa/en/MediaCenter/NEWS/Pages/CMA_N_2840.aspx)). Debt-based and lending products are a different matter, so confirm which regulator applies before you assume the CMA route. If a product mixes payments and investment, expect to talk to both regulators.
+SAMA does not regulate everything. The [CMA's FinTech Lab](https://cma.gov.sa/en/Market/fintech/Pages/default.aspx), launched in 2018, lets firms test financial products and services **related to securities activities** under a FinTech Experimental Permit. Applications are accepted all year and reviewed under the CMA's Financial Technology Experimental Permit Instructions. The CMA has granted these permits for equity crowdfunding platforms ([Mekyal, July 2020](https://cma.gov.sa/en/MediaCenter/NEWS/Pages/CMA_N_2756.aspx)) and robo-advisory services ([Sarwa, January 2021](https://cma.gov.sa/en/MediaCenter/NEWS/Pages/CMA_N_2840.aspx)). Lending is different: debt-based crowdfunding is a SAMA finance licence, as described above, so do not assume the CMA route for it. If a product mixes payments and investment, expect to talk to both regulators.
 
 ---
 
 ## Technical requirements
 
-**Cyber security.** SAMA's [Cyber Security Framework](https://rulebook.sama.gov.sa/en/cyber-security-framework-2) (circular 381000091275, 24 May 2017, in force) has four domains: leadership and governance; risk management and compliance; operations and technology; and third-party security. Member organisations must operate at **maturity level 3 ("structured and formalised") or higher**. In practice that means written, approved and evidenced controls, not good intentions.
+**Cyber security.** SAMA's [Cyber Security Framework](https://rulebook.sama.gov.sa/en/cyber-security-framework-2) (circular 381000091275, 24 May 2017, in force) has four domains: leadership and governance; risk management and compliance; operations and technology; and third-party security. Member organisations must operate at **maturity level 3 ("structured and formalised") or higher**. New entities start with the CRFR. Both are described in [the frameworks section](#samas-frameworks-which-ones-apply-to-you). In practice that means written, approved and evidenced controls, not good intentions.
 
 **Operational resilience.** Tested backups, a continuity plan and monitoring. "Tested" means restored, not just configured.
 
@@ -95,6 +164,41 @@ SAMA does not regulate everything. The [CMA's FinTech Lab](https://cma.gov.sa/en
 
 ---
 
+## Anti-money laundering and fraud monitoring
+
+The [Anti-Money Laundering Law](https://rulebook.sama.gov.sa/en/anti-money-laundering-law) (Royal Decree M/20, 2017) applies to financial institutions, and each of its core duties becomes a system requirement:
+
+- **Due diligence based on risk** (Article 7), with enhanced checks for higher-risk customers. This means identity verification at onboarding and a risk score stored with the customer. See [digital identity integration](/en/blog/digital-identity-integration).
+- **Ongoing monitoring** (Article 13): transactions are checked against what you know of the customer and their risk profile. In practice, that means a stream of transaction events, a rules engine and case management for analysts.
+- **Records kept for at least ten years** (Article 12), covering transactions, due diligence files and copies of identity documents.
+- **Suspicious transaction reports** to the General Directorate of Financial Intelligence (Article 15).
+
+Fraud has its own rules. The [Counter-Fraud Fundamental Requirements](https://rulebook.sama.gov.sa/en/counter-fraud-fundamental-requirements), in force since 13 April 2026, make one chapter mandatory for e-money institutions, account information providers, digital payments, credit cards, microfinance and BNPL. That chapter requires:
+
+- **Real-time fraud detection** across transactional and non-transactional data.
+- **The ability to freeze accounts and block transactions** quickly when an account looks compromised.
+
+The same requirements tell institutions not to put clickable links in emails and SMS sent to customers. Design your notification templates without them from the start.
+
+---
+
+## What "SAMA-compliant software" means
+
+SAMA's frameworks are addressed to the institutions it regulates, which remain responsible for adopting and implementing them. **None of the frameworks certifies a software product.** "SAMA-compliant software" therefore means software that lets a regulated institution meet its own obligations, and a vendor using that label should be able to show how.
+
+The Cyber Security Framework tells the institution what to demand from third parties, so these are the questions a bank or fintech will put to you as a vendor, or that you should put to yours:
+
+- **Contract and vendor management.** Cyber security requirements defined in the tender and the contract; a security risk assessment during procurement; the right to periodic security reviews and audits; an incident escalation process; exit terms, including escrow where it applies; and mutual confidentiality.
+- **Application security.** A secure development life cycle, secure coding standards, segregation of duties inside the application, and separate development, test and production environments.
+- **Code review.** For externally developed applications, a code review where the source code is available. Where it cannot be provided, a code review report or an independent assurance statement instead.
+- **Testing.** Customer- and internet-facing services reviewed and penetration-tested every year.
+- **Cloud.** SAMA's approval before the institution uses a cloud service. Cloud services located in Saudi Arabia in principle, with explicit SAMA approval for anything outside it. No secondary use of the institution's data, data logically separated from other customers', and the right to review, audit and examine the provider.
+- **Outsourcing.** SAMA's approval before any material outsourcing.
+
+If you are buying, ask the vendor to map its delivery to these points in writing. If you are building, plan the evidence (test reports, review records, hosting location) as deliverables, not afterthoughts.
+
+---
+
 ## Timeline and budget
 
 | Item | What the rules say |
@@ -103,7 +207,10 @@ SAMA does not regulate everything. The [CMA's FinTech Lab](https://cma.gov.sa/en
 | Sandbox initial response | Within 60 business days (SAMA's target) |
 | Sandbox testing | 6 to 12 months |
 | BNPL licence | Valid 5 years; minimum capital SAR 5,000,000 |
+| Finance company licence | Valid 5 years; activity must start within 1 year |
 | Cyber security | Maturity level 3 or higher, continuously, not once |
+| Penetration testing (CRFR) | At least twice a year, and after major changes |
+| AML records | Kept at least 10 years |
 
 None of the frameworks publishes an end-to-end figure from first application to launch, and none counts the time you spend preparing a complete file. Run the regulatory track in parallel with design, not after the build.
 
@@ -131,7 +238,10 @@ None of the frameworks publishes an end-to-end figure from first application to 
 
 - [ ] Regulator and route confirmed with a specialist advisor (SAMA licence, SAMA sandbox, or CMA FinTech Lab).
 - [ ] Licence category identified, including capital and company-structure requirements.
-- [ ] Cyber security controls documented to SAMA's maturity level 3.
+- [ ] The applicable frameworks listed (CRFR before licensing, Cyber Security Framework after), with controls documented to maturity level 3.
+- [ ] Onboarding, device binding, OTP and root/jailbreak checks built to the Minimum Verification Controls.
+- [ ] Transaction monitoring, case management and 10-year record retention designed in.
+- [ ] Vendor contracts with audit rights, incident escalation, exit terms and hosting location.
 - [ ] Architecture that produces regulator reports automatically.
 - [ ] A continuity plan and restored-from-backup tests.
 - [ ] A SAMA-licensed payment provider, licence verified.
@@ -153,6 +263,18 @@ None of the frameworks publishes an end-to-end figure from first application to 
 ---
 
 ## Frequently asked questions
+
+### Is there a SAMA certification for software?
+
+No. SAMA's frameworks bind the institutions it regulates, not software products. A regulated bank or fintech must meet them itself and passes requirements to its vendors through contracts, audits and testing. Treat "SAMA-certified software" as a claim to question: ask the vendor which obligations its product helps you meet, and for the evidence.
+
+### What are the maturity levels in SAMA's Cyber Security Framework?
+
+Six levels, from 0 (non-existent) through 1 (ad-hoc), 2 (repeatable but informal), 3 (structured and formalised) and 4 (managed and measurable) to 5 (adaptive). SAMA expects level 3 or higher, which means approved, implemented and monitored controls that you can demonstrate.
+
+### Does a lending or financing app need a SAMA licence?
+
+Yes. Under the Finance Companies Control Law, no one may engage in a finance activity, or advertise one, without a SAMA licence. Licences go to joint stock companies for listed activities, including consumer microfinance using financial technology and debt-based crowdfunding. If you do not want to hold one, partner with a licensed finance company.
 
 ### Does a budgeting app that connects to bank accounts need a SAMA licence?
 
