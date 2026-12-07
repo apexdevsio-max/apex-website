@@ -7,8 +7,6 @@
  * - requestIdleCallback does not exist in Safari on any iOS/iPadOS version.
  * - localStorage is null or throws in some in-app browsers and WebViews
  *   (DOM storage disabled, storage blocked, quota of zero).
- * - MediaQueryList.addEventListener only exists from Safari 14; older engines
- *   have just addListener.
  */
 
 export function onIdle(callback: () => void, timeout: number): () => void {
@@ -37,10 +35,6 @@ export function writeStorage(key: string, value: string): void {
 }
 
 export function onMediaChange(media: MediaQueryList, listener: () => void): () => void {
-  if (typeof media.addEventListener === "function") {
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }
-  media.addListener(listener);
-  return () => media.removeListener(listener);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
 }

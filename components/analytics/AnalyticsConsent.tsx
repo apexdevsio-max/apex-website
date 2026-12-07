@@ -9,7 +9,7 @@ import { readStorage, writeStorage } from "@/lib/browser";
 import type { Locale } from "@/lib/i18n/locale";
 
 type Consent = "granted" | "denied" | null;
-const STORAGE_KEY = "analytics-consent";
+export const CONSENT_STORAGE_KEY = "analytics-consent";
 
 /** Dispatched by the footer's "Privacy settings" button to reopen the banner. */
 export const CONSENT_RESET_EVENT = "apex:consent-reset";
@@ -58,7 +58,7 @@ export function AnalyticsConsent({ lang }: { lang: Locale }) {
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const stored = readStorage(STORAGE_KEY);
+      const stored = readStorage(CONSENT_STORAGE_KEY);
       setConsent(stored === "granted" || stored === "denied" ? stored : null);
       setReady(true);
     });
@@ -79,7 +79,7 @@ export function AnalyticsConsent({ lang }: { lang: Locale }) {
   }, [consent, pathname, ready]);
 
   const choose = (value: Exclude<Consent, null>) => {
-    writeStorage(STORAGE_KEY, value);
+    writeStorage(CONSENT_STORAGE_KEY, value);
     // Withdrawing consent mid-session stops further collection immediately; the
     // scripts themselves are gone on the next page load.
     if (value === "denied" && typeof window.gtag === "function") {

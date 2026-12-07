@@ -9,6 +9,12 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
  */
 export const DEFAULT_LOCALE: Locale = "en";
 
+/**
+ * Set by the header's language switch and read by proxy.ts, so a bare URL opens
+ * in the language the visitor last chose: an explicit choice beats the browser setting.
+ */
+export const LOCALE_COOKIE = "NEXT_LOCALE";
+
 export function isLocale(value: string): value is Locale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value);
 }

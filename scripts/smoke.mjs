@@ -10,6 +10,7 @@
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 
 const root = process.cwd();
 const PORT = Number(process.env.SMOKE_PORT ?? 3499);
@@ -61,7 +62,7 @@ async function waitForServer() {
       await fetch(ORIGIN, { redirect: "manual" });
       return;
     } catch {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await sleep(500);
     }
   }
   throw new Error("next start did not come up");
