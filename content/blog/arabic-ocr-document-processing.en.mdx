@@ -1,12 +1,26 @@
 ---
-{"slug":"arabic-ocr-document-processing","title":"Arabic Document Processing: OCR, Extraction, and What Breaks","seoTitle":"Arabic OCR and Document Processing","excerpt":"Why Arabic OCR is harder than English, when to use traditional OCR versus a vision model, and how to build extraction that fails safely on invoices and contracts.","categories":["arabic","ai"],"keywords":["Arabic OCR","document processing","invoice data extraction","optical character recognition","vision model documents","document automation"],"date":"2026-08-22","dateModified":"2026-11-17","summary":["Reliable Arabic document extraction comes from three things in this order: preprocessing scans (at least 300 DPI, deskewed, binarised, denoised), a recognition approach matched to the documents (traditional OCR, a vision model, or a hybrid), and structural validation with human review for anything financial.","Arabic is harder for OCR than English because letters join and change shape by position, several letters differ only by dots, diacritics are optional, and business documents mix Arabic, Latin text and two digit sets.","Both open-source and cloud engines support Arabic: Tesseract ships Arabic language and script models, and Azure AI Document Intelligence's Read and Layout models list Arabic for printed text and, in v4.0, handwritten text.","On our rate card, adding document extraction to an existing system falls under AI/ML integration at $10,000–$40,000 and up, and a standalone extraction and review application under custom web application at $25,000–$80,000, as of November 2026."],"sources":[{"title":"Tesseract documentation — Improving the quality of the output","url":"https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"},{"title":"Tesseract documentation — Traineddata files (Arabic language and script)","url":"https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html"},{"title":"Microsoft Learn — Document Intelligence language support for Read and Layout","url":"https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/ocr"}]}
+{"slug":"arabic-ocr-document-processing","title":"Arabic OCR and Document Processing: Tools, PDFs and Extraction","seoTitle":"Arabic OCR: Tools Compared, PDFs and Data Extraction","excerpt":"What OCR is, eight Arabic OCR tools compared, extracting Arabic from PDFs, reading Saudi e-invoice QR codes, and building extraction that fails safely.","categories":["arabic","ai"],"keywords":["Arabic OCR","OCR for Arabic","Arabic OCR tools","Arabic PDF text extraction","Arabic document processing","invoice data extraction","Arabic handwriting recognition","document automation"],"date":"2026-08-22","dateModified":"2026-12-07","summary":["Reliable Arabic document extraction comes from three things in this order: preprocessing scans (at least 300 DPI, deskewed, binarised, denoised), a recognition approach matched to the documents (traditional OCR, a vision model, or a hybrid), and structural validation with human review for anything financial.","Most major engines read printed Arabic, including Tesseract, EasyOCR, PaddleOCR, Azure Document Intelligence, Google Cloud Vision, Google Document AI, AWS Textract and ABBYY FineReader; for Arabic handwriting, Azure (v4.0) and Google Document AI list support, while Textract's handwriting recognition is English only.","Check a PDF for a text layer before running OCR and normalize it with Unicode NFKC to turn presentation-form glyphs back into letters; on Saudi e-invoices, decode the mandatory QR code, which carries the seller, VAT number, timestamp, total and VAT total, before relying on OCR.","On our rate card, adding document extraction to an existing system falls under AI/ML integration at $10,000–$40,000 and up, and a standalone extraction and review application under custom web application at $25,000–$80,000, as of November 2026."],"sources":[{"title":"Tesseract documentation — Improving the quality of the output","url":"https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"},{"title":"Tesseract documentation — Traineddata files (Arabic language and script)","url":"https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html"},{"title":"Microsoft Learn — Document Intelligence language support for Read and Layout","url":"https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/ocr"},{"title":"AWS — Amazon Textract FAQs (supported languages)","url":"https://aws.amazon.com/textract/faqs/"},{"title":"Google Cloud — Vision API OCR language support","url":"https://cloud.google.com/vision/docs/languages"},{"title":"Google Cloud — Document AI processor list (Enterprise Document OCR languages)","url":"https://cloud.google.com/document-ai/docs/processors-list"},{"title":"PaddleOCR — PP-OCRv5 multilingual recognition models","url":"https://www.paddleocr.ai/main/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.html"},{"title":"EasyOCR — project README","url":"https://github.com/JaidedAI/EasyOCR"},{"title":"ABBYY FineReader PDF — specifications (recognition languages)","url":"https://pdf.abbyy.com/specifications/"},{"title":"Unicode Standard Annex #15 — Unicode Normalization Forms","url":"https://www.unicode.org/reports/tr15/"},{"title":"ZATCA — QR Code Specifications for Electronic Tax Invoices","url":"https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/QRCodeCreation.pdf"}]}
 ---
 
-# Arabic Document Processing: OCR, Extraction, and What Breaks
+# Arabic OCR and Document Processing: Tools, PDFs and Extraction
 
 To extract data reliably from Arabic invoices, contracts and forms: clean up the scans first (at least 300 DPI, deskewed, binarised, denoised), choose the recognition approach that fits your documents — traditional OCR for clean fixed layouts, a vision model for varied ones, or a hybrid of the two — and never let a financial value into another system without structural validation or human review. Measure accuracy on a sample of your own documents before committing, because published figures are rarely measured on documents like yours.
 
 Manual data entry is one of the clearest automation cases there is — high volume, repetitive and error-prone whoever does it. Arabic documents are where that automation gets difficult, and where off-the-shelf demos quietly underperform. This guide covers what makes Arabic harder, how to choose an approach, and how to build extraction that fails safely. Document pipelines like this are part of our [AI solutions](/en/services/ai-solutions) work.
+
+---
+
+## What OCR is, and what it is not
+
+**OCR (optical character recognition)** turns an image of text, such as a scan, a photo or an image-only PDF, into machine-readable text. That is all it does. It does not know which number is the invoice total or which date is the due date.
+
+Three terms are often mixed up:
+
+- **OCR** reads characters and returns text, usually with its position on the page.
+- **Data extraction** decides which text is which field: supplier, total, VAT number, line items.
+- **Document processing** is the whole pipeline: intake, preprocessing, OCR, extraction, validation, review, and delivery into another system.
+
+Most Arabic projects fail at extraction and validation, not at OCR. The rest of this guide covers all three.
 
 ---
 
@@ -41,6 +55,68 @@ Four properties of the script defeat assumptions built into much OCR tooling.
 **Vision models** read the document as a whole and can return structured fields directly. They handle varied layouts far better and understand that a number near «الإجمالي» is probably the total. The failure mode to take seriously: **a vision model can produce a plausible value that is not on the page.** Traditional OCR fails visibly with garbled characters; a model fails invisibly with a confident wrong number.
 
 **The hybrid** — OCR to extract text, then a model to structure it — is a common production pattern. It limits invention because the model works from extracted text, and it is usually cheaper than sending every page to a vision model.
+
+---
+
+## Arabic OCR tools compared
+
+Most major engines now read printed Arabic. They differ on handwriting, layout and where they run. Each line below comes from the tool's own documentation, as of December 2026:
+
+| Tool | Kind | Printed Arabic | Arabic handwriting | Worth knowing |
+|---|---|---|---|---|
+| [Tesseract](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html) | Open source, runs on your servers | Yes (`ara` language and Arabic script models) | Not listed | Text only; accuracy depends heavily on preprocessing |
+| [EasyOCR](https://github.com/JaidedAI/EasyOCR) | Open source (Python), runs on your servers | Yes, among 80+ languages | Not listed | Text and positions; several languages per request |
+| [PaddleOCR](https://www.paddleocr.ai/main/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.html) | Open source, runs on your servers | Yes; the PP-OCRv5 Arabic model also covers Persian, Urdu, Pashto and Kurdish | Not listed | PP-StructureV3 converts PDFs and images to Markdown or JSON, with layout |
+| [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/ocr) | Cloud service | Yes (Read and Layout models) | Yes, in v4.0 | The Layout model extracts tables and selection marks; mixed-language lines need no language code |
+| [Google Cloud Vision](https://cloud.google.com/vision/docs/languages) | Cloud service | Yes | Arabic is not in its handwriting script list | Text and positions; `DOCUMENT_TEXT_DETECTION` auto-detects the full language set |
+| [Google Document AI](https://cloud.google.com/document-ai/docs/processors-list) (Enterprise Document OCR) | Cloud service | Yes | Yes | Sits alongside Document AI's extraction processors |
+| [AWS Textract](https://aws.amazon.com/textract/faqs/) | Cloud service | Yes, including right-to-left and mixed-script documents | No: handwriting is English only | Tables and layout; its invoice, receipt and ID extraction is English only |
+| [ABBYY FineReader PDF](https://pdf.abbyy.com/specifications/) | Desktop application, licensed | Yes: Arabic (Saudi Arabia), with dictionary support | Not listed | For people converting files by hand, not for pipelines |
+
+**How to choose:**
+- **Sensitive documents or a fixed layout:** an engine on your own servers.
+- **Handwriting:** Azure or Document AI, because they are the ones that list Arabic handwriting.
+- **Tables:** Azure's Layout model, Textract or PaddleOCR's structure pipeline.
+
+Then test two candidates on fifty of your own documents. No published benchmark uses documents like yours.
+
+---
+
+## PDFs: check for a text layer first
+
+Many PDFs need no OCR at all. A PDF exported from an accounting system, Word or a government portal usually carries a **text layer**: the actual characters, not a picture of them. Extracting that layer with a PDF library is faster and more accurate than any OCR. Only pages without one, such as scans and photos saved as PDF, need recognition. Mixed files are common, so check page by page.
+
+Arabic text layers have two known traps:
+
+- **Presentation forms.** Some PDF generators store Arabic as contextual glyph codes, the isolated, initial, medial and final shapes in Unicode's Arabic Presentation Forms blocks, instead of the base letters. Search and matching then fail on text that looks correct. These characters have compatibility decompositions, so [Unicode normalization](https://www.unicode.org/reports/tr15/) in NFKC form maps them back to base letters (ﻻ becomes لا). Normalize before you store or search.
+- **Reading order.** A PDF records where each glyph sits on the page, not the logical order of the text. Check a sample: if Arabic words come out reversed or lines interleave, fix the order with a bidi-aware extractor, or render the page and OCR it instead.
+
+---
+
+## Bilingual invoices and regulatory filings
+
+**Use the QR code before the OCR.** Saudi e-invoices carry a mandatory QR code, Base64-encoded in a tag-length-value format of up to 500 characters. [ZATCA's QR code specification](https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/QRCodeCreation.pdf) lists its fields:
+
+- since 4 December 2021: the seller's name, the seller's VAT registration number, the invoice timestamp, the total including VAT, and the VAT total;
+- since 1 January 2023: the hash of the XML invoice, an ECDSA signature and public key, and, for simplified invoices, ZATCA's signature of the stamp's public key.
+
+Decoding the QR gives those fields exactly. Then use OCR only for what the code lacks, such as line items, and check that the OCR total matches the QR total. See the [ZATCA e-invoicing guide](/en/blog/zatca-einvoicing-guide).
+
+**Process by region, not by page.** A bilingual invoice often has Arabic labels with Latin product names and digits on the same line, or Arabic and English columns side by side. Use layout analysis to find tables and key-value regions first, then extract fields from each. Keep each value's page coordinates so a reviewer can see where it came from.
+
+**Long filings need a map before extraction.** Contracts, licences and regulatory filings run to dozens of pages. Classify pages first (cover, definitions, schedules, tables, signatures), then extract only from the page types that hold the fields you need. That is cheaper and catches the case where a value appears in both the Arabic and English versions of a clause and the two disagree.
+
+---
+
+## Searching Arabic documents after extraction
+
+Extraction is often the first step toward search, such as finding a clause across contracts or an invoice by supplier. Arabic needs normalization before indexing:
+
+- **Unify alef forms** (أ, إ and آ to ا).
+- **Treat ة and ه, and ى and ي, consistently.**
+- **Strip diacritics and tatweel,** so a query matches however the document was typed.
+
+The [Arabic search guide](/en/blog/arabic-search-guide) covers analyzers and ranking. For questions in plain language across many documents, such as "which contracts renew automatically?", see [building a knowledge base with retrieval](/en/blog/rag-knowledge-base). Keep the page number and coordinates with every indexed passage, so a result opens at the exact place in the original.
 
 ---
 
@@ -125,6 +201,22 @@ Invoices, contracts and identity documents all contain personal data.
 ---
 
 ## Frequently asked questions
+
+### What is OCR?
+
+Optical character recognition: software that turns an image of text, such as a scan, photo or image-only PDF, into machine-readable text. It reads characters but does not understand them. Deciding which text is the total or the date is a separate step, data extraction.
+
+### What is the best OCR for Arabic?
+
+It depends on your documents. For clean printed text on your own servers, Tesseract or PaddleOCR. For handwriting, Azure Document Intelligence (v4.0) or Google Document AI, which list Arabic handwriting support. For tables, Azure's Layout model, AWS Textract or PaddleOCR's structure pipeline. Test two candidates on a sample of your own documents before choosing.
+
+### How do I extract Arabic text from a PDF?
+
+First check whether the PDF has a text layer. If it does, extract it directly with a PDF library, normalize it with Unicode NFKC to turn presentation-form glyphs back into base letters, and check that the word order is correct. Only scanned or image-only pages need OCR.
+
+### Does AWS Textract support Arabic?
+
+For printed text, yes: Textract detects printed text in more than 40 languages, including Arabic and mixed right-to-left documents. Its handwriting recognition is English only, as are its ready-made invoice, receipt and identity document extraction.
 
 ### Why is Arabic OCR harder than English OCR?
 
