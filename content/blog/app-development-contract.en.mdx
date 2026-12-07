@@ -1,8 +1,8 @@
 ---
-{"slug":"app-development-contract","title":"App Development Contracts: Clauses That Protect You","excerpt":"Code ownership, payment schedules, acceptance criteria, and the contract wording to reject before you sign.","categories":["vendor"],"keywords":["app development contract","source code ownership","contract clauses","payment schedule","acceptance criteria"],"date":"2026-08-15","dateModified":"2026-11-17","summary":["The four clauses an app development contract cannot do without are full ownership of the source code, database, store accounts and domain on final payment; a detailed scope annex with an explicit out-of-scope list; payments tied to deliverables; and written, measurable acceptance criteria.","Hold back at least 20% of the fee until final acceptance, and pay no more than 20–30% at signing.","Put the App Store and Google Play developer accounts and the code repository in your own name from day one, because an app transfer must be started by the current account holder and Apple's transfer does not move the code itself.","Separate warranty from maintenance in writing: defects and security flaws in delivered code are fixed free during a 3–6 month warranty, while updates for new OS releases and new features are paid maintenance."],"sources":[{"title":"Apple — Overview of app transfer (App Store Connect Help)","url":"https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer"},{"title":"Google Play Console Help — Transfer apps to a different developer account","url":"https://support.google.com/googleplay/android-developer/answer/6230247"},{"title":"GitHub Docs — Transferring a repository","url":"https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository"},{"title":"SDAIA — Personal Data Protection Law (full text)","url":"https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL"}]}
+{"slug":"app-development-contract","title":"App Development Contract: Structure, Clauses and Checklist","seoTitle":"App Development Contract: Structure, Clauses & Checklist","excerpt":"How an app development contract is structured, the clauses that protect you (code ownership, payments, acceptance, data, open source, liability) and what to reject.","categories":["vendor"],"keywords":["app development contract","app developer contract","mobile app development agreement","source code ownership","master services agreement","statement of work","data processing agreement","open source licences"],"date":"2026-08-15","dateModified":"2026-12-07","summary":["The four clauses an app development contract cannot do without are full ownership of the source code, database, store accounts and domain on final payment; a detailed scope annex with an explicit out-of-scope list; payments tied to deliverables; and written, measurable acceptance criteria.","Put the App Store and Google Play developer accounts and the code repository in your own name from day one, because an app transfer must be started by the current account holder and Apple's transfer does not move the code itself.","A complete app development agreement covers parties and definitions, a scope annex, milestones and payment, change requests, acceptance, intellectual property, third-party and open-source components, data protection, warranty, liability, termination and handover, and governing law; phased work suits a master services agreement plus a statement of work per phase.","If the developer touches user data, add processor terms (the GDPR's Article 28 lists what they must contain); require a list of open-source components and approval before any GPL or AGPL code; and keep IP infringement and data breaches outside the liability cap."],"sources":[{"title":"Apple — Overview of app transfer (App Store Connect Help)","url":"https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer"},{"title":"Google Play Console Help — Transfer apps to a different developer account","url":"https://support.google.com/googleplay/android-developer/answer/6230247"},{"title":"GitHub Docs — Transferring a repository","url":"https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository"},{"title":"SDAIA — Personal Data Protection Law (full text)","url":"https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL"},{"title":"legislation.gov.uk — UK GDPR Article 28: Processor","url":"https://www.legislation.gov.uk/eur/2016/679/article/28"},{"title":"GNU — Frequently Asked Questions about the GNU Licenses (source of modified versions)","url":"https://www.gnu.org/licenses/gpl-faq.html#GPLRequireSourcePostedPublic"},{"title":"GNU — Why the GNU Affero GPL","url":"https://www.gnu.org/licenses/why-affero-gpl.html"},{"title":"CISA — Software Bill of Materials (SBOM)","url":"https://www.cisa.gov/sbom"},{"title":"choosealicense.com — MIT License","url":"https://choosealicense.com/licenses/mit/"}]}
 ---
 
-# App Development Contracts: The Clauses That Protect You (2026 Guide)
+# App Development Contract: Structure, Clauses and Checklist
 
 **Four clauses protect you most, in this order: full ownership of the code, database, store accounts and domain on final payment; a detailed scope annex with an explicit "out of scope" list; payments tied to deliverables with at least 20% held back; and written acceptance criteria.** After those come the change policy, the warranty, delay remedies, and the exit clauses that govern what happens when things go wrong.
 
@@ -11,6 +11,36 @@ Most failed app projects do not fail technically. They fail **at the point of di
 The same checklist applies whoever builds your app — a freelancer, a local firm, or a remote team such as ours offering [mobile app development](/en/services/mobile-apps).
 
 > **Note:** this is general guidance, not legal advice. Have your contract reviewed by a qualified lawyer before signing, particularly for large or cross-border projects.
+
+---
+
+## How an app development contract is structured
+
+Whatever the template, a complete app development agreement covers the same ground. In order:
+
+| Section | What it settles | Covered in |
+|---|---|---|
+| Parties and definitions | Who is bound, and what "deliverable", "defect" and "acceptance" mean | — |
+| Scope of work (annex) | Screens, features, platforms, integrations, and what is out of scope | [Scope of work](#2-a-detailed-scope-of-work) |
+| Milestones and payment | Dates, deliverables and the instalment tied to each | [Payment schedule](#3-a-payment-schedule-tied-to-deliverables) |
+| Change requests | How new work is requested, priced and approved | [Change policy](#5-change-policy) |
+| Acceptance | Test criteria, the testing window, deemed acceptance | [Acceptance criteria](#4-acceptance-criteria) |
+| Intellectual property | Ownership of code, database, accounts and domain | [Source code ownership](#1-source-code-ownership) |
+| Third-party and open-source components | What you cannot own, and the licences that come with it | [Open-source components](#open-source-and-third-party-components) |
+| Confidentiality and data protection | Your data and your users' data, including processor terms | [Data protection](#confidentiality-and-data-protection) |
+| Warranty | Free defect fixing, and for how long | [Warranty](#6-warranty-and-what-it-covers) |
+| Liability and indemnities | Caps, and what sits outside them | [Liability](#limitation-of-liability-and-indemnities) |
+| Term, termination and handover | Notice, payment for work done, and the handover of everything | [When things go wrong](#what-happens-when-things-go-wrong) |
+| Governing law and disputes | Which law applies, and where disputes are decided | [Disputes](#what-happens-when-things-go-wrong) |
+
+### One contract or two: master agreement and statements of work
+
+For a single fixed project, one contract with a scope annex is enough. For ongoing work, such as an app built in phases and then extended, the common structure is a **master services agreement (MSA)** signed once, plus a **statement of work (SOW)** for each phase.
+
+- **The MSA holds the terms that do not change:** ownership, confidentiality, data protection, liability, payment terms, termination and governing law.
+- **Each SOW holds what changes:** scope, deliverables, timeline, price and acceptance criteria for that phase.
+
+New phases then take days to agree instead of weeks. Make sure the MSA says which document wins if an SOW contradicts it.
 
 ---
 
@@ -88,9 +118,47 @@ What happens if delivery is late? A balanced contract includes:
 
 ## Third: commonly overlooked clauses that cost a lot
 
-**Confidentiality and data protection.** The provider's obligation to keep your data and your users' data confidential, comply with the applicable data protection law, and delete their copies after the project ends. In Saudi Arabia this is not optional for you either: Article 8 of the [Personal Data Protection Law](https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL) requires a controller to choose a processor that provides the necessary safeguards and to verify its compliance — and a developer with access to production data is acting as your processor.
+### Confidentiality and data protection
 
-**Third-party dependencies.** Which external services the app relies on, who owns those accounts, and who bears their fees. Discovering that a critical service account is in the provider's name after the relationship ends is a real problem.
+The provider must keep your data and your users' data confidential, comply with the applicable data protection law, and delete its copies after the project ends. A developer with access to production data is acting as your **processor**, and in many jurisdictions the law dictates what your contract with a processor must say.
+
+**Under the GDPR** (and the UK GDPR, whose [Article 28](https://www.legislation.gov.uk/eur/2016/679/article/28) carries the same requirements), the contract must set out the subject matter, duration, nature and purpose of the processing, the types of personal data and categories of data subjects, and your rights and obligations. It must also commit the processor to:
+
+- **Process the data only on your documented instructions,** including for transfers to another country.
+- **Ensure its staff are bound by confidentiality.**
+- **Apply appropriate security measures.**
+- **Engage subcontractors only with your written authorisation,** on the same terms.
+- **Help you answer data subjects' requests** and meet your security and breach obligations.
+- **Delete or return all personal data at the end,** at your choice.
+- **Give you the information needed to demonstrate compliance,** and allow audits.
+
+**In Saudi Arabia,** Article 8 of the [Personal Data Protection Law](https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL) requires a controller to choose a processor that provides the necessary safeguards and to verify its compliance. Wherever your users are, check which law applies before signing. A short data processing annex is usually enough.
+
+### Open-source and third-party components
+
+Almost every app is built partly from open-source libraries and external services. **You cannot own those parts**, so the ownership clause should transfer everything written for you and list the third-party components separately, with their licences. Ask for that list as a deliverable, sometimes called a [software bill of materials](https://www.cisa.gov/sbom) (SBOM).
+
+The licences matter because some come with conditions:
+
+- **Permissive licences** (such as [MIT](https://choosealicense.com/licenses/mit/), BSD and [Apache 2.0](https://choosealicense.com/licenses/apache-2.0/)) mainly require keeping the copyright and licence notices, and allow the work to be distributed without its source code.
+- **The GPL** lets you modify code privately, but [if you release a modified version to the public](https://www.gnu.org/licenses/gpl-faq.html#GPLRequireSourcePostedPublic), you must make its source code available to users under the GPL. An app published in a store is released to the public.
+- **The AGPL** goes further: if a [modified program runs on a server and users interact with it](https://www.gnu.org/licenses/why-affero-gpl.html), the server must let them download the corresponding source code.
+
+Require the provider to disclose copyleft licences before using them, and to get your written approval. Discovering after launch that your proprietary app must publish its source is an expensive surprise.
+
+**External services** raise a separate question: which services the app depends on, who owns those accounts, and who pays their fees. Discovering that a critical service account is in the provider's name after the relationship ends is a real problem.
+
+### Limitation of liability and indemnities
+
+Most contracts cap each party's liability, often at the fees paid under the contract. A cap is reasonable. What matters is what sits outside it. Push for these to be **uncapped or separately capped**:
+
+- **Infringement of someone else's intellectual property** by the delivered code. The provider should indemnify you, because it chose what went into the code.
+- **Breaches of confidentiality and data protection,** where the harm can far exceed the project fee.
+- **Fraud, wilful misconduct and gross negligence.**
+
+Reject a contract that caps the provider's liability while leaving yours unlimited. That is the "unlimited liability on you" line in the table below.
+
+### Team, disputes and exit
 
 **Team continuity.** What if the lead developer leaves? Require a commitment to code documentation and structured knowledge handover.
 
@@ -124,8 +192,10 @@ What happens if delivery is late? A balanced contract includes:
 6. ✅ Clear change policy distinguishing "revision" from "new feature".
 7. ✅ Warranty with defined duration and coverage.
 8. ✅ A delay clause balanced for both parties.
-9. ✅ Confidentiality and data protection clause.
-10. ✅ Termination and dispute resolution with clear jurisdiction.
+9. ✅ Confidentiality and data protection clause, with processor terms if the provider touches user data.
+10. ✅ A list of open-source and third-party components with their licences; no copyleft without my approval.
+11. ✅ A liability cap that excludes IP infringement and data breaches.
+12. ✅ Termination and dispute resolution with clear jurisdiction.
 
 ---
 
@@ -141,7 +211,7 @@ Most contract guides describe the ideal project. The clauses that matter most ar
 
 **If the vendor disappears.** This is the scenario nobody plans for. Your protection is structural rather than legal: require code to be pushed to *your* repository from day one, not delivered at the end. If the code lives only on the vendor's machines, a contract is a claim to something you cannot access.
 
-**If there is a dispute.** Specify governing law and jurisdiction. For cross-border work — a Gulf client with a vendor elsewhere — this determines whether enforcement is realistic or theoretical. Arbitration is often faster than courts for technical disputes, but agree the venue in advance.
+**If there is a dispute.** Specify governing law and jurisdiction. For cross-border work — a client in one country with a vendor in another — this determines whether enforcement is realistic or theoretical. Arbitration is often faster than courts for technical disputes, but agree the venue in advance.
 
 ---
 
@@ -199,7 +269,15 @@ A phased timeline with dates, early notification when delay is anticipated, and 
 
 ### When is a lawyer's review of the contract worth paying for?
 
-For small projects, the checklist above covers most risks. For projects in the tens of thousands, cross-border engagements, or those handling sensitive data — yes, and review cost is trivial compared to the cost of a later dispute.
+For small projects, the checklist above covers most risks. For projects in the tens of thousands, cross-border engagements, or those handling sensitive data, yes: the cost of a review is trivial compared with a later dispute. Use a lawyer qualified in the contract's governing law. To make the review efficient, ask them to focus on the ownership and assignment wording, the liability cap and its exclusions, the data processing terms, termination and handover, and the governing law and dispute forum.
+
+### What is the difference between an MSA and a statement of work?
+
+A master services agreement (MSA) holds the terms that stay the same across a relationship: ownership, confidentiality, data protection, liability, payment terms and governing law. A statement of work (SOW) defines one phase: its scope, deliverables, timeline, price and acceptance criteria. The pair suits apps built in phases; a single fixed project needs only one contract with a scope annex.
+
+### Do I own the open-source code inside my app?
+
+No. You own what was written for you; open-source libraries stay under their own licences. Ask for a list of components and licences, and require approval before any copyleft code, such as GPL, is used, because the GPL requires making the source of a modified version available to its users once that version is released to the public.
 
 ### Why do store accounts in the provider's name matter so much?
 
