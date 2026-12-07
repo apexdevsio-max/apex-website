@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { navigationItems } from "@/data/navigation";
 import type { Dictionary } from "@/lib/i18n/i18n-types";
-import { SUPPORTED_LOCALES, type Locale } from "@/lib/i18n/locale";
+import { LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n/locale";
 import { onMediaChange, readStorage, writeStorage } from "@/lib/browser";
 
 type Props = {
@@ -19,9 +19,6 @@ type Props = {
 
 const THEME_EVENT = "apex-theme-change";
 const HEADER_HEIGHT = 70;
-
-/** Read by proxy.ts so a bare URL opens in the language the visitor last chose. */
-export const LOCALE_COOKIE = "NEXT_LOCALE";
 
 // Resolves the effective theme the same way the pre-paint script in the layout does.
 function resolveStoredDark() {
@@ -155,7 +152,7 @@ export function Header({ lang, navigation }: Props) {
   // out of static generation. The query string is appended at click time.
   const switchedHref = useMemo(() => {
     const segments = pathname.split("/");
-    if (segments.length > 1 && SUPPORTED_LOCALES.includes(segments[1] as Locale)) segments[1] = targetLang;
+    if (segments.length > 1 && isLocale(segments[1])) segments[1] = targetLang;
     else segments.splice(1, 0, targetLang);
     return segments.join("/").replace(/\/+/g, "/");
   }, [pathname, targetLang]);

@@ -1,10 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { SUPPORTED_LOCALES, DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/locale";
-
-/** Set by the header's language switch; a visitor's explicit choice beats the browser setting. */
-const LOCALE_COOKIE = "NEXT_LOCALE";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n/locale";
 
 // Top-level route segments that exist under /[lang]. An un-prefixed but valid
 // path (/about) is redirected into the visitor's language; anything else 404s.
@@ -49,7 +46,7 @@ export function proxy(request: NextRequest) {
 
   // /EN/blog -> /en/blog
   const lowered = first.toLowerCase();
-  if (lowered !== first && (SUPPORTED_LOCALES as readonly string[]).includes(lowered)) {
+  if (lowered !== first && isLocale(lowered)) {
     url.pathname = `/${[lowered, ...rest].join("/")}`;
     return NextResponse.redirect(url, { status: 308 });
   }
