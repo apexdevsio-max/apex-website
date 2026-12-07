@@ -1,12 +1,37 @@
 ---
-{"slug":"rtl-css-guide","title":"RTL in CSS: Building Bidirectional Layouts Properly","seoTitle":"RTL CSS Guide for Bidirectional Sites","excerpt":"Logical properties, the flexbox and grid rules that mirror automatically, what must never flip, and how to build one stylesheet that works in both directions.","categories":["arabic"],"keywords":["RTL CSS","logical properties","bidirectional layout","margin-inline-start","dir rtl","bdi element"],"date":"2026-08-22","dateModified":"2026-11-17","summary":["Build RTL with one stylesheet: set dir=\"rtl\" and lang=\"ar\" on the html element, then write margin-inline-start, padding-inline-end, inset-inline-start and text-align: start instead of left/right properties, so the layout mirrors with no overrides.","CSS logical properties such as margin-inline-start are marked Baseline widely available on MDN and have worked across browsers since January 2020.","Flexbox and grid follow the inline direction, so justify-content: flex-start sits on the right in an RTL page without any RTL-specific code; row-reverse is not an RTL fix because it reverses in both directions.","Arabic text needs letter-spacing: 0, and embedded Latin or user-generated text needs isolation with the bdi element or dir attributes so punctuation does not land on the wrong side."],"sources":[{"title":"W3C Internationalization — Structural markup and right-to-left text in HTML","url":"https://www.w3.org/International/questions/qa-html-dir"},{"title":"MDN — CSS logical properties and values","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values"},{"title":"MDN — margin-inline-start (Baseline status)","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/margin-inline-start"},{"title":"MDN — The bdi element","url":"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/bdi"},{"title":"MDN — letter-spacing: internationalization concerns","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing"}]}
+{"slug":"rtl-css-guide","title":"RTL Websites: How to Build Right-to-Left Layouts in HTML and CSS","seoTitle":"RTL Websites: How to Build Right-to-Left HTML & CSS","excerpt":"What RTL means, how to make a website right-to-left step by step (Tailwind, Bootstrap, WordPress), design best practices, forms, and the CSS that mirrors itself.","categories":["arabic"],"keywords":["RTL website","how to make a website RTL","RTL web design best practices","RTL CSS","logical properties","dir rtl","Tailwind RTL","Bootstrap RTL"],"date":"2026-08-22","dateModified":"2026-12-07","summary":["RTL (right-to-left) is the writing direction of Arabic, Hebrew, Persian and Urdu; an RTL website mirrors its whole interface, with navigation starting on the right and forward arrows pointing left, while numbers, logos, clocks and media controls keep their orientation.","Build RTL with one stylesheet: set dir=\"rtl\" and lang=\"ar\" on the html element, then write margin-inline-start, padding-inline-end, inset-inline-start and text-align: start instead of left/right properties, so the layout mirrors with no overrides.","Flexbox and grid follow the inline direction, so justify-content: flex-start sits on the right in an RTL page without any RTL-specific code; row-reverse is not an RTL fix because it reverses in both directions.","Following Apple's right-to-left guidelines, flip progress controls, back and next navigation, and icons that show motion; never flip photographs, logos, checkmarks or the digits in a number, and align each paragraph by its own language."],"sources":[{"title":"W3C Internationalization — Structural markup and right-to-left text in HTML","url":"https://www.w3.org/International/questions/qa-html-dir"},{"title":"MDN — CSS logical properties and values","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values"},{"title":"MDN — margin-inline-start (Baseline status)","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/margin-inline-start"},{"title":"MDN — The bdi element","url":"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/bdi"},{"title":"MDN — letter-spacing: internationalization concerns","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing"},{"title":"W3C Internationalization — Languages using right-to-left scripts","url":"https://www.w3.org/International/questions/qa-scripts"},{"title":"Apple Human Interface Guidelines — Right to left","url":"https://developer.apple.com/design/human-interface-guidelines/right-to-left"},{"title":"Android Developers — Support different languages and cultures (RTL)","url":"https://developer.android.com/training/basics/supporting-devices/languages"},{"title":"Bootstrap 5.3 — RTL","url":"https://getbootstrap.com/docs/5.3/getting-started/rtl/"},{"title":"Tailwind CSS — RTL support (rtl and ltr variants)","url":"https://tailwindcss.com/docs/hover-focus-and-other-states"},{"title":"WordPress Developer Reference — is_rtl()","url":"https://developer.wordpress.org/reference/functions/is_rtl/"}]}
 ---
 
-# RTL in CSS: Building Bidirectional Layouts Properly
+# RTL Websites: How to Build Right-to-Left Layouts in HTML and CSS
 
 Build right-to-left layouts with one stylesheet: put `dir="rtl"` and `lang="ar"` on the `<html>` element, and write every spacing and position rule with logical properties — `margin-inline-start` instead of `margin-left`, `inset-inline-end` instead of `right`, `text-align: start` instead of `left`. The layout then mirrors itself, and there is no RTL stylesheet to keep in sync.
 
 The old approach was a second stylesheet — `styles-rtl.css`, loaded for Arabic, overriding every `margin-left` with a `margin-right`. It worked, and it drifted out of sync, because every new component needed two implementations and only one of them got tested. This guide covers the modern approach in detail. For the wider scope of Arabic support, see the [complete Arabic localisation guide](/en/blog/arabic-localization-guide); bilingual front ends built this way are the default in our [web development services](/en/services/web-development).
+
+---
+
+## What RTL means for a website
+
+**RTL stands for right-to-left**, the writing direction of languages such as Arabic, Hebrew, Persian and Urdu. The [W3C counts](https://www.w3.org/International/questions/qa-scripts) 189 languages written in the Arabic script alone. It estimates just over two billion potential users for that script and about 2.3 billion for right-to-left scripts in total, figures it describes as overestimates because they ignore literacy and competing scripts.
+
+An RTL website does more than right-align its text. The whole interface reads from the right: the logo and main navigation start on the right, text and lists align right, and "forward" points left. [Android's guidance](https://developer.android.com/training/basics/supporting-devices/languages) describes what people who use RTL scripts prefer as "right-aligned menus, right-aligned text, and forward arrows pointing to the left". Some things never flip, such as phone numbers, logos, clocks and media controls, and knowing which is most of the craft.
+
+## How to make a website RTL: step by step
+
+1. **Set `dir="rtl"` and `lang` on `<html>`.** See [set direction once](#set-direction-once-correctly).
+2. **Replace physical CSS with logical properties,** so one stylesheet serves both directions. See [logical properties](#logical-properties-the-whole-trick).
+3. **Let flexbox and grid mirror the layout,** and pin the few rows that must not mirror. See [what must never mirror](#what-must-never-mirror).
+4. **Flip only the right things:** navigation and progress controls flip; logos, photos and numbers do not. See [design best practices](#rtl-web-design-best-practices).
+5. **Fix Arabic typography:** zero letter spacing and more line height. See [typography](#typography-rules-that-differ).
+6. **Isolate mixed-direction text and handle forms** with `<bdi>` and `dir="auto"`. See [forms](#forms-in-rtl).
+7. **Test in both directions** from the first week. See [testing](#testing).
+
+### In popular frameworks
+
+- **Tailwind CSS.** Use the logical utilities, such as [`ms-*` and `me-*`](https://tailwindcss.com/docs/margin) for `margin-inline-start` and `margin-inline-end`, instead of `ml-*` and `mr-*`. For the rare style that must differ by direction, the [`rtl:` and `ltr:` variants](https://tailwindcss.com/docs/hover-focus-and-other-states) apply a class in one direction only. Tailwind's documentation notes these variants are only needed for sites that support both directions.
+- **Bootstrap 5.** The [RTL guide](https://getbootstrap.com/docs/5.3/getting-started/rtl/) has two strict requirements, `dir="rtl"` and a `lang` attribute on `<html>`, plus the RTL build of the CSS (`bootstrap.rtl.min.css`). Bootstrap renamed its directional classes to logical ones, so `.ms-3` replaces `.ml-3`. Its RTL build is generated with RTLCSS, and the documentation still calls the feature experimental.
+- **WordPress.** [`is_rtl()`](https://developer.wordpress.org/reference/functions/is_rtl/) reports whether the current locale is right-to-left, and the `dir="rtl"` attribute on `<html>` comes from `get_language_attributes()`, which uses it. A theme declares an RTL version of a stylesheet with [`wp_style_add_data()`](https://developer.wordpress.org/reference/functions/wp_style_add_data/) and its `rtl` key. A theme written with logical properties needs far less of it.
+- **React and Next.js.** Set `dir` and `lang` on `<html>` from the active locale in the root layout, so the server sends the correct direction with the first byte. Setting it later in the browser causes a visible flip. This site does it this way.
 
 ---
 
@@ -122,6 +147,45 @@ Never apply this globally. A mirrored play button or clock is exactly the bug th
 
 ---
 
+## RTL web design best practices
+
+Code mirrors the layout, but design decides what each element should do. Apple's [right-to-left guidelines](https://developer.apple.com/design/human-interface-guidelines/right-to-left) give clear rules that apply to the web just as well:
+
+**Flip:**
+
+- **Controls that show progress from one value to another,** such as sliders, progress bars and rating controls. Forward progress moves in the reading direction.
+- **Controls for navigating items in a fixed order.** A back button points right, and next and previous buttons swap sides, so the flow follows the reading order.
+- **Icons that represent text or forward and backward motion,** such as a list icon with aligned bars, or an arrow.
+- **The order of images when the order carries meaning,** such as chronological or ranked sequences.
+
+**Do not flip:**
+
+- **Photographs, illustrations and general artwork.** Flipping changes their meaning. If an image is strongly tied to reading direction, create a new version.
+- **Logos, and universal marks such as the checkmark.**
+- **Icons of real-world objects,** such as a clock, unless the object indicates direction.
+- **The digits inside a number.** A phone or card number keeps its digit order in any language. Where numerals label a progress or rating control, reverse their *order* along the control, not the numerals themselves.
+
+**Align text by its language, not the page.** An English paragraph inside an Arabic page is still left-aligned, because a paragraph aligned against its language is hard to read. Lists are the exception: keep every item in a list aligned the same way, even when one item is in another script.
+
+**Choose numerals per market.** Hebrew uses Western Arabic numerals, and Arabic text may use Western or Eastern Arabic numerals depending on country and context. [Arabic numerals and formats](/en/blog/arabic-numerals-formats) covers the choice.
+
+---
+
+## Forms in RTL
+
+Form fields in an RTL page start typing from the right by default, which is right for Arabic and wrong for an email address. Three rules cover most forms:
+
+- **Free-text fields whose language you cannot predict get `dir="auto"`,** such as names, search boxes and comments. The [W3C recommends](https://www.w3.org/International/questions/qa-html-dir) it for forms and for text inserted at run time. The field then takes its direction from the first strong character typed. On a `<textarea>`, each paragraph gets its own direction.
+- **Fields that are always Latin script get `dir="ltr"`,** such as email, URL, phone, IBAN and card numbers. That keeps the cursor and punctuation where the user expects them.
+- **Labels, help text and error messages follow the page direction.** If the server needs to know which direction the user typed in, the W3C suggests the `dirname` attribute, which submits it with the form.
+
+```html
+<input type="text" name="name" dir="auto">
+<input type="email" name="email" dir="ltr">
+```
+
+---
+
 ## Typography rules that differ
 
 Three CSS rules matter more for Arabic than font choice does.
@@ -190,6 +254,8 @@ Arabic sentences containing English product names, numbers or URLs need isolatio
 - [ ] `letter-spacing: 0` and a larger `line-height` for Arabic
 - [ ] Code blocks marked LTR
 - [ ] Directional icons flipped; play buttons and clocks untouched
+- [ ] Sliders, progress bars and back/next controls flipped; logos, photos and checkmarks not
+- [ ] Free-text fields on `dir="auto"`; email, URL and phone fields on `dir="ltr"`
 - [ ] Phone numbers and IBANs in `dir="ltr"`
 - [ ] `<bdi>` around user-generated and embedded Latin content
 - [ ] Visual regression tests in both directions
@@ -208,6 +274,18 @@ Arabic sentences containing English product names, numbers or URLs need isolatio
 ---
 
 ## Frequently asked questions
+
+### What does RTL mean on a website?
+
+Right-to-left: the site is laid out for languages such as Arabic, Hebrew, Persian and Urdu. Text starts on the right, the navigation and reading order run from right to left, and forward arrows point left. Technically it starts with `dir="rtl"` on the `<html>` element.
+
+### How do I make a WordPress, Bootstrap or Tailwind site RTL?
+
+In every case, start with `dir="rtl"` and `lang` on `<html>`. In Tailwind, use logical utilities such as `ms-4` and `me-4`, and keep `rtl:` variants for exceptions. In Bootstrap 5, load `bootstrap.rtl.min.css` and use `.ms-*` and `.me-*` classes. In WordPress, with an Arabic site language, a theme that calls `language_attributes()` in its header outputs `dir="rtl"` automatically. The theme then supplies RTL styles or, better, uses logical properties.
+
+### Should I flip every icon in RTL?
+
+No. Flip icons that show direction or motion, such as back and forward arrows, and controls that show progress. Never flip logos, checkmarks, clocks, media play buttons, photographs or the digits in a number.
 
 ### Do I need a separate RTL stylesheet?
 
