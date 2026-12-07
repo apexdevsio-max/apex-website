@@ -1,5 +1,5 @@
 ---
-{"slug": "react-native", "title": "React Native: A Complete Guide for Android and iOS", "excerpt": "What React Native is, how its New Architecture works, where it is strong and weak, and what a React Native app costs, as of November 2026.", "categories": ["mobile"], "keywords": ["React Native", "JavaScript", "cross-platform", "mobile development", "React Native vs Flutter", "app development"], "date": "2026-05-21", "dateModified": "2026-11-17", "summary": ["React Native is Meta's open-source framework for building iOS and Android apps with React in JavaScript or TypeScript; at runtime each component becomes the platform's own native view.", "The New Architecture (JSI, the Fabric renderer and Turbo Native Modules) became the default in React Native 0.76 in October 2024, and since 0.82 in October 2025 it is the only architecture: the legacy bridge can no longer be switched on.", "React Native fits teams that already write React or want to share code with a React web app, and Expo's EAS Update can ship JavaScript, styling and image fixes without a new store build, though native code changes still need one.", "On our published rate card (as of November 2026) a React Native app is priced like any cross-platform build: $5,000–$15,000 for a simple app, $15,000–$45,000 for a mid-complexity app and $45,000–$100,000 for an advanced app or platform."], "sources": [{"title": "React Native blog — React Native 0.82: A New Era (October 2025)", "url": "https://reactnative.dev/blog/2025/10/08/react-native-0.82"}, {"title": "React Native blog — The New Architecture is Here (October 2024)", "url": "https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here"}, {"title": "React Native docs — Core Components and Native Components", "url": "https://reactnative.dev/docs/intro-react-native-components"}, {"title": "React Native docs — I18nManager", "url": "https://reactnative.dev/docs/i18nmanager"}, {"title": "Expo docs — EAS Update introduction", "url": "https://docs.expo.dev/eas-update/introduction/"}]}
+{"slug":"react-native","title":"What Is React Native? How It Works, Setup and Limits","excerpt":"What React Native is, how it differs from React, how it turns code into native screens, how to start for Android and iOS, best practices, limits and cost.","categories":["mobile"],"keywords":["React Native","what is React Native","how React Native works","React vs React Native","React Native Android","React Native iOS","Expo","React Native best practices","React Native vs Flutter"],"date":"2026-05-21","dateModified":"2026-12-07","summary":["React Native is Meta's open-source framework for building iOS and Android apps with React in JavaScript or TypeScript; at runtime each component becomes the platform's own native view.","The New Architecture (JSI, the Fabric renderer and Turbo Native Modules) became the default in React Native 0.76 in October 2024, and since 0.82 in October 2025 it is the only architecture: the legacy bridge can no longer be switched on.","The official guide recommends starting with the Expo framework; Android builds work on Windows, macOS or Linux, iOS builds need a Mac with Xcode or a cloud build service, and Expo Update can ship JavaScript, styling and image fixes without a new store build.","On our published rate card (as of November 2026) a React Native app is priced like any cross-platform build: $5,000–$15,000 for a simple app, $15,000–$45,000 for a mid-complexity app and $45,000–$100,000 for an advanced app or platform."],"sources":[{"title":"React Native blog — React Native 0.82: A New Era (October 2025)","url":"https://reactnative.dev/blog/2025/10/08/react-native-0.82"},{"title":"React Native blog — The New Architecture is Here (October 2024)","url":"https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here"},{"title":"React Native docs — Core Components and Native Components","url":"https://reactnative.dev/docs/intro-react-native-components"},{"title":"React Native docs — I18nManager","url":"https://reactnative.dev/docs/i18nmanager"},{"title":"Expo docs — Expo Update introduction","url":"https://docs.expo.dev/eas-update/introduction/"},{"title":"React Native blog — React Native 0.88 (October 2026)","url":"https://reactnative.dev/blog/2026/10/19/react-native-0.88"},{"title":"React Native blog — React Native 0.87: Strict TypeScript API (August 2026)","url":"https://reactnative.dev/blog/2026/08/11/react-native-0.87"},{"title":"React Native docs — Get Started with React Native","url":"https://reactnative.dev/docs/environment-setup"},{"title":"React Native docs — Set Up Your Environment","url":"https://reactnative.dev/docs/set-up-your-environment"},{"title":"React Native architecture — Render, Commit, and Mount","url":"https://reactnative.dev/architecture/render-pipeline"},{"title":"React Native docs — Using Hermes","url":"https://reactnative.dev/docs/hermes"},{"title":"React Native docs — Performance Overview","url":"https://reactnative.dev/docs/performance"}]}
 ---
 
 ![React Native banner](/images/blog/react-native/react-native-hero-banner.jpeg)
@@ -25,6 +25,25 @@ The official [Core Components documentation](https://reactnative.dev/docs/intro-
 | `<TextInput>` | `EditText` | `UITextField` |
 
 This is what separates React Native from older WebView-based hybrid apps, which were websites running inside an app shell. The difference between the categories is covered in [Native vs Hybrid Apps](/en/blog/native-vs-hybrid-app).
+
+React Native is a framework, not a language: you write JavaScript or TypeScript, and [new projects target TypeScript by default](https://reactnative.dev/docs/typescript). The current release is [React Native 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88), published in October 2026.
+
+---
+
+## React vs React Native: what is the difference?
+
+[React Native runs on React](https://reactnative.dev/docs/intro-react): components, JSX, props, state and hooks work the same way. What changes is where the result is drawn and the building blocks you draw it with.
+
+| | React (web) | React Native |
+|---|---|---|
+| Runs in | A web browser | Android and iOS apps |
+| Renders to | HTML elements in the page (through `react-dom`) | The platform's native views |
+| Building blocks | `<div>`, `<p>`, `<img>`, `<input>` | `<View>`, `<Text>`, `<Image>`, `<TextInput>` |
+| Styling | CSS files and classes | [JavaScript style objects](https://reactnative.dev/docs/style) with camelCase names (`backgroundColor`), laid out with [Flexbox](https://reactnative.dev/docs/flexbox), where `flexDirection` defaults to `column` |
+| Moving between screens | URLs and a router | [Navigators](https://reactnative.dev/docs/navigation) such as React Navigation, or Expo's file-based routing |
+| Reaches users through | A web server | The App Store and Google Play |
+
+So a React developer already knows most of what matters, but cannot reuse web UI code as it is: a `<div>` has no meaning in a native app. Business logic, data types and API clients carry over; screens are rewritten with native building blocks.
 
 ---
 
@@ -52,6 +71,43 @@ According to [The New Architecture is Here](https://reactnative.dev/blog/2024/10
 
 Development also moves quickly thanks to [Fast Refresh](https://reactnative.dev/docs/fast-refresh): most edits are visible "within a second or two", and React local state in function components is preserved by default.
 
+### From code to screen, step by step
+
+The React Native architecture documentation describes what happens between the component you write and the pixels on the phone:
+
+1. **Bundling.** [Metro](https://reactnative.dev/docs/metro), React Native's bundler, builds your JavaScript code and assets into a bundle.
+2. **Compiling.** [Hermes](https://reactnative.dev/docs/hermes), the JavaScript engine React Native uses by default, compiles that JavaScript to bytecode when you make a release build. Compared with JavaScriptCore, the documentation reports faster start-up, lower memory use and a smaller app for many apps.
+3. **Render.** On the JavaScript thread, React runs your components and builds a tree of elements. For every built-in component such as `<View>` or `<Text>`, the renderer creates a matching node in C++, forming what the docs call the [shadow tree](https://reactnative.dev/architecture/render-pipeline).
+4. **Commit.** The renderer calculates the size and position of every node with Yoga, React Native's Flexbox layout engine. Most of this runs in C++; text is measured by the platform, because each operating system sizes text differently.
+5. **Mount.** The laid-out tree becomes real Android and iOS views on the UI thread, which the [threading model](https://reactnative.dev/architecture/threading-model) describes as "the only thread that can manipulate host views".
+
+Two threads matter for performance. Your business logic, network calls and React rendering share the **JavaScript thread**; the **UI thread** draws and animates the views. Phones show at least 60 frames a second, so each frame has [at most 16.67 ms](https://reactnative.dev/docs/performance). The performance guide's own example: a state change that makes the JavaScript thread work for 200 ms drops 12 frames, and animations driven from JavaScript visibly freeze.
+
+---
+
+## How to start a React Native app for Android and iOS
+
+The official [Get Started guide](https://reactnative.dev/docs/environment-setup) recommends building new apps with a **framework**, and names Expo. A framework supplies what almost every app needs, such as navigation, access to native APIs and native dependency management, so you are not assembling it yourself. A new Expo project starts with one command:
+
+```bash
+npx create-expo-app@latest
+```
+
+You then choose how to run it while you develop:
+
+- **Expo Go** is an app you install on your phone to try code immediately. Expo itself calls it "a playground for students and learners" that is "not useful for building production-grade projects".
+- **A [development build](https://docs.expo.dev/develop/development-builds/introduction/)** is your own app compiled with Expo's developer tools. Expo describes it as "your own version of Expo Go", where you can use any native library and change any native configuration. Production apps use this.
+
+React Native also works without a framework, which suits apps with unusual constraints or teams that want to own the native projects. The [environment setup guide](https://reactnative.dev/docs/set-up-your-environment) lists what that path needs:
+
+| You want to | What you need |
+|---|---|
+| Try React Native | Nothing installed: the browser examples in the docs, or Expo Go on your phone |
+| Build for Android | Windows, macOS or Linux. With Expo, a development build. Without a framework: Node.js 22.11 or newer, JDK 17, and Android Studio with the Android 15 (API 35) SDK |
+| Build for iOS | A Mac with Xcode and CocoaPods: the guide states that "a Mac is required to build projects with native code for iOS". Without a Mac, a cloud build service such as [Expo Build](https://docs.expo.dev/build/introduction/), which runs iOS builds on macOS machines in Expo's cloud |
+
+The same guide estimates about an hour to install and configure Android Studio or Xcode if you have neither, and recommends JDK 17 because higher versions can cause problems.
+
 ---
 
 ## Advantages of React Native
@@ -60,7 +116,7 @@ Development also moves quickly thanks to [Fast Refresh](https://reactnative.dev/
 - **Reusable team expertise:** React web developers already know the component model, hooks, state libraries and tooling.
 - **Shared business logic** between web and mobile (validation, data models, API clients).
 - **Large ecosystem:** the npm registry plus mature libraries for navigation, state and animation.
-- **Over-the-air updates:** [Expo's EAS Update](https://docs.expo.dev/eas-update/introduction/) can update an app's "non-native pieces (such as JS, styling, and images)" without a store submission. Native code, native dependencies, permission changes and SDK upgrades still need a new binary, and updates must follow App Store and Play Store guidelines.
+- **Over-the-air updates:** [Expo Update](https://docs.expo.dev/eas-update/introduction/) (the service previously named EAS Update) can update an app's "non-native pieces (such as JS, styling, and images)" without a store submission. Native code, native dependencies, permission changes and SDK upgrades still need a new binary, and updates must follow App Store and Play Store guidelines.
 - **Native code escape hatch** for any component that needs bespoke performance or a platform API.
 
 ---
@@ -70,9 +126,25 @@ Development also moves quickly thanks to [Fast Refresh](https://reactnative.dev/
 - **Very heavy graphics or media:** 3D games, live video processing or complex real-time graphics are better served by native code or a game engine.
 - **Third-party dependency:** some OS capabilities are only available through community packages, whose maintenance can lag.
 - **App size:** the JavaScript engine ships inside the app, so a minimal React Native app is larger than a bare native one.
-- **Upgrades:** moving between versions takes deliberate work — the 0.82 switch, for example, required every library you use to support the New Architecture.
+- **Upgrades:** some versions take deliberate work. The 0.82 switch required every library you use to support the New Architecture, and [0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87) made the Strict TypeScript API the default, with intentional breaking changes, and raised the minimums to Node.js 22, Android Gradle Plugin 9 and Kotlin 2.0. This is getting easier: 0.83, 0.86 and 0.88 shipped with no user-facing breaking changes.
 - **New OS features arrive late:** a new iOS capability may need a native module before you can use it.
 - **RTL needs attention:** right-to-left layout is governed by [`I18nManager`](https://reactnative.dev/docs/i18nmanager), whose RTL switches only apply once the app has been relaunched; the documentation also recommends keeping `forceRTL` for development and testing. Arabic-first apps should design their language switching around this — see [Arabic and RTL in React Native](/en/blog/react-native-rtl-arabic).
+
+---
+
+## React Native best practices
+
+These are the working standards we hold a React Native codebase to. Each comes from the official documentation:
+
+- **Start with a framework.** Use Expo unless you have a specific reason to own the native projects yourself, as the [Get Started guide](https://reactnative.dev/docs/environment-setup) recommends.
+- **Write TypeScript.** New projects use it by default. Since 0.87 the public API's types are generated from React Native's own source, and deep imports into internal paths such as `react-native/Libraries/*` are type errors. Import from `react-native` itself.
+- **Check every library against the New Architecture** before you add it. It has been the only architecture since 0.82, so an unmaintained package that only supports the bridge is a blocker, not a warning.
+- **Measure performance in release builds.** The [performance guide](https://reactnative.dev/docs/performance) is explicit that the JavaScript thread "suffers greatly" in development mode. Strip `console.*` calls from production builds too.
+- **Render long lists with `FlatList`,** which only keeps nearby items in memory, and tune it as the [FlatList guide](https://reactnative.dev/docs/optimizing-flatlist-configuration) describes: for example, avoid anonymous functions in `renderItem` and adjust `windowSize`.
+- **Keep heavy work off the JavaScript thread,** and prefer navigators and animations that run on the native UI thread, such as a native stack navigator.
+- **Build accessibility in from the start.** React Native's [accessibility props](https://reactnative.dev/docs/accessibility) connect your views to VoiceOver on iOS and TalkBack on Android. Test with both, not only one.
+- **Upgrade one version at a time.** Expo recommends moving one SDK version at a time. Projects without a framework can use the Upgrade Helper, which shows every file that changes between two versions ([Upgrading to New Versions](https://reactnative.dev/docs/upgrading)).
+- **Plan right-to-left support early** if the app will ship in Arabic, Hebrew or Persian, because the layout direction only changes after a relaunch.
 
 ---
 
@@ -124,6 +196,18 @@ Avoid it if your project is:
 
 ## Frequently asked questions
 
+### Is React Native a programming language?
+
+No. React Native is a framework. You write the app in JavaScript or TypeScript, and new projects use TypeScript by default. When a module needs platform code, it is written in Kotlin or Java for Android and in Swift or Objective-C for iOS.
+
+### Do I need a Mac to build a React Native app for iOS?
+
+To build iOS code on your own machine, yes: the official setup guide states that "a Mac is required to build projects with native code for iOS". You can still develop on Windows or Linux and test on an iPhone through Expo Go, and produce the iOS build with a cloud service such as Expo Build, which runs it on macOS machines.
+
+### Should I use Expo or React Native without a framework?
+
+For a new app, the React Native team recommends a framework and names Expo. Going without one makes sense when the app has constraints a framework does not serve well, or when your team prefers to solve navigation, native APIs and dependencies itself. Either way the app is still React Native, and Expo projects can include custom native code through development builds.
+
 ### Is the React Native bridge still used?
 
 No. Since React Native 0.82 the New Architecture is the only architecture, and the flags that used to switch back to the legacy bridge are ignored. Some legacy APIs remain in the codebase for compatibility, and interop layers will stay for the foreseeable future, but apps run on JSI and the new renderer.
@@ -134,7 +218,7 @@ React Native 0.76, released in October 2024. It had been available as an opt-in 
 
 ### Can I push a fix without App Store or Play Store review?
 
-Partly. With Expo's EAS Update you can ship changes to JavaScript, styling and images over the air. Changes to native code, native dependencies or permissions require a new build through the stores, and updates must still respect store guidelines.
+Partly. With Expo Update you can ship changes to JavaScript, styling and images over the air. Changes to native code, native dependencies or permissions require a new build through the stores, and updates must still respect store guidelines.
 
 ### How much does a React Native app cost?
 

@@ -1,5 +1,5 @@
 ---
-{"slug": "react-native", "title": "React Native: دليل شامل لتطبيقات Android و iOS", "excerpt": "ما هو React Native، وكيف تعمل بنيته الجديدة، ونقاط قوته وضعفه، وكم يكلّف تطبيق مبني به، كما في نوفمبر 2026.", "categories": ["mobile"], "keywords": ["React Native", "تطوير تطبيقات", "جافاسكريبت", "تطبيقات متعددة المنصات", "Flutter مقابل React Native", "تطوير الموبايل"], "date": "2026-05-21", "dateModified": "2026-11-17", "summary": ["React Native إطار مفتوح المصدر من Meta لبناء تطبيقات iOS وAndroid بمكتبة React ولغة JavaScript أو TypeScript، ويتحوّل كل مكوّن وقت التشغيل إلى عنصر واجهة أصيل من النظام نفسه.", "أصبحت المعمارية الجديدة (JSI ومحرك العرض Fabric وTurbo Native Modules) هي الافتراضية في الإصدار 0.76 في أكتوبر 2024، ومنذ الإصدار 0.82 في أكتوبر 2025 صارت المعمارية الوحيدة، فلم يعد ممكناً تفعيل الجسر القديم.", "React Native يناسب الفرق التي تكتب React أصلاً أو تريد مشاركة الكود مع تطبيق ويب مبني بـReact، ويتيح EAS Update من Expo نشر إصلاحات JavaScript والتنسيق والصور دون نسخة جديدة في المتجر، أما تعديلات الكود الأصيل فتحتاج نسخة جديدة.", "وفق جدول أسعارنا المنشور (حتى نوفمبر 2026) يُسعَّر تطبيق React Native كأي تطبيق متعدد المنصات: من 5,000 إلى 15,000 دولار للتطبيق البسيط، ومن 15,000 إلى 45,000 دولار للتطبيق متوسط التعقيد، ومن 45,000 إلى 100,000 دولار للتطبيق المتقدم أو المنصة."], "sources": [{"title": "React Native blog — React Native 0.82: A New Era (October 2025)", "url": "https://reactnative.dev/blog/2025/10/08/react-native-0.82"}, {"title": "React Native blog — The New Architecture is Here (October 2024)", "url": "https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here"}, {"title": "React Native docs — Core Components and Native Components", "url": "https://reactnative.dev/docs/intro-react-native-components"}, {"title": "React Native docs — I18nManager", "url": "https://reactnative.dev/docs/i18nmanager"}, {"title": "Expo docs — EAS Update introduction", "url": "https://docs.expo.dev/eas-update/introduction/"}]}
+{"slug":"react-native","title":"ما هو React Native؟ طريقة عمله وكيف تبدأ وحدوده","excerpt":"ما هو React Native وما الفرق بينه وبين React، وكيف يحوّل الكود إلى شاشات أصيلة، وكيف تبدأ تطبيقاً لأندرويد وiOS، وأفضل الممارسات والحدود والتكلفة.","categories":["mobile"],"keywords":["React Native","ما هو React Native","رياكت نيتف","كيف يعمل React Native","الفرق بين React وReact Native","React Native أندرويد","Expo","أفضل ممارسات React Native"],"date":"2026-05-21","dateModified":"2026-12-07","summary":["React Native إطار مفتوح المصدر من Meta لبناء تطبيقات iOS وAndroid بمكتبة React ولغة JavaScript أو TypeScript، ويتحوّل كل مكوّن وقت التشغيل إلى عنصر واجهة أصيل من النظام نفسه.","أصبحت المعمارية الجديدة (JSI ومحرك العرض Fabric وTurbo Native Modules) هي الافتراضية في الإصدار 0.76 في أكتوبر 2024، ومنذ الإصدار 0.82 في أكتوبر 2025 صارت المعمارية الوحيدة، فلم يعد ممكناً تفعيل الجسر القديم.","يوصي الدليل الرسمي بالبدء بإطار Expo؛ وبناء نسخة Android ممكن على Windows أو macOS أو Linux، أما نسخة iOS فتحتاج جهاز Mac عليه Xcode أو خدمة بناء سحابية، وتستطيع Expo Update نشر تعديلات JavaScript والتنسيق والصور دون نسخة جديدة في المتجر.","وفق جدول أسعارنا المنشور (حتى نوفمبر 2026) يُسعَّر تطبيق React Native كأي تطبيق متعدد المنصات: من 5,000 إلى 15,000 دولار للتطبيق البسيط، ومن 15,000 إلى 45,000 دولار للتطبيق متوسط التعقيد، ومن 45,000 إلى 100,000 دولار للتطبيق المتقدم أو المنصة."],"sources":[{"title":"React Native blog — React Native 0.82: A New Era (October 2025)","url":"https://reactnative.dev/blog/2025/10/08/react-native-0.82"},{"title":"React Native blog — The New Architecture is Here (October 2024)","url":"https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here"},{"title":"React Native docs — Core Components and Native Components","url":"https://reactnative.dev/docs/intro-react-native-components"},{"title":"React Native docs — I18nManager","url":"https://reactnative.dev/docs/i18nmanager"},{"title":"Expo docs — Expo Update introduction","url":"https://docs.expo.dev/eas-update/introduction/"},{"title":"React Native blog — React Native 0.88 (October 2026)","url":"https://reactnative.dev/blog/2026/10/19/react-native-0.88"},{"title":"React Native blog — React Native 0.87: Strict TypeScript API (August 2026)","url":"https://reactnative.dev/blog/2026/08/11/react-native-0.87"},{"title":"React Native docs — Get Started with React Native","url":"https://reactnative.dev/docs/environment-setup"},{"title":"React Native docs — Set Up Your Environment","url":"https://reactnative.dev/docs/set-up-your-environment"},{"title":"React Native architecture — Render, Commit, and Mount","url":"https://reactnative.dev/architecture/render-pipeline"},{"title":"React Native docs — Using Hermes","url":"https://reactnative.dev/docs/hermes"},{"title":"React Native docs — Performance Overview","url":"https://reactnative.dev/docs/performance"}]}
 ---
 
 ![شعار React Native وواجهة تطبيق على جوالين](/images/blog/react-native/react-native-hero-banner.jpeg)
@@ -25,6 +25,25 @@ React Native إطار مفتوح المصدر من Meta مبني على مكتب
 | `<TextInput>` | `EditText` | `UITextField` |
 
 هذا ما يفصل React Native عن التطبيقات الهجينة القديمة المبنية على WebView، والتي كانت مواقع ويب تعمل داخل غلاف تطبيق. الفرق بين الفئتين مشروح في [تطبيق أصيل أم هجين؟](/ar/blog/native-vs-hybrid-app).
+
+وReact Native إطار عمل لا لغة برمجة: تكتب التطبيق بلغة JavaScript أو TypeScript، و[المشاريع الجديدة تستخدم TypeScript افتراضياً](https://reactnative.dev/docs/typescript). والإصدار الحالي هو [React Native 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88) الصادر في أكتوبر 2026.
+
+---
+
+## ما الفرق بين React وReact Native؟
+
+[يعمل React Native فوق React](https://reactnative.dev/docs/intro-react): المكونات وJSX والـprops والحالة والـhooks تعمل بالطريقة نفسها. ما يتغير هو المكان الذي تُرسم فيه النتيجة، والعناصر التي تُرسم بها.
+
+| | React (الويب) | React Native |
+|---|---|---|
+| أين يعمل | في متصفح الويب | في تطبيقات Android وiOS |
+| ماذا يرسم | عناصر HTML في الصفحة (عبر `react-dom`) | عناصر الواجهة الأصيلة في النظام |
+| وحدات البناء | `<div>` و`<p>` و`<img>` و`<input>` | `<View>` و`<Text>` و`<Image>` و`<TextInput>` |
+| التنسيق | ملفات CSS والأصناف (classes) | [كائنات تنسيق في JavaScript](https://reactnative.dev/docs/style) بأسماء camelCase مثل `backgroundColor`، والتخطيط بـ[Flexbox](https://reactnative.dev/docs/flexbox) حيث القيمة الافتراضية لـ`flexDirection` هي `column` |
+| التنقل بين الشاشات | الروابط (URLs) وموجّه (router) | [مكونات تنقل](https://reactnative.dev/docs/navigation) مثل React Navigation، أو التوجيه المبني على الملفات في Expo |
+| كيف يصل للمستخدم | عبر خادم ويب | عبر App Store وGoogle Play |
+
+لذلك يعرف مطور React معظم ما يهم، لكنه لا يستطيع نقل كود واجهة الويب كما هو: عنصر `<div>` لا معنى له في تطبيق أصيل. منطق العمل وأنواع البيانات وكود الاتصال بالـAPI تنتقل، أما الشاشات فتُعاد كتابتها بوحدات البناء الأصيلة.
 
 ---
 
@@ -52,6 +71,43 @@ React Native إطار مفتوح المصدر من Meta مبني على مكتب
 
 ويسرّع التطويرَ أيضاً [Fast Refresh](https://reactnative.dev/docs/fast-refresh): معظم التعديلات تظهر «خلال ثانية أو اثنتين»، وتُحفظ الحالة المحلية في مكونات الدوال افتراضياً.
 
+### من الكود إلى الشاشة خطوة بخطوة
+
+يشرح توثيق معمارية React Native ما يحدث بين المكوّن الذي تكتبه والبكسلات على شاشة الجوال:
+
+1. **التجميع (Bundling):** يجمع [Metro](https://reactnative.dev/docs/metro)، أداة التجميع في React Native، كود JavaScript والملفات المرفقة في حزمة واحدة.
+2. **الترجمة (Compiling):** يحوّل [Hermes](https://reactnative.dev/docs/hermes)، محرك JavaScript الافتراضي في React Native، تلك الحزمة إلى bytecode عند بناء نسخة release. ومقارنةً بـJavaScriptCore يذكر التوثيق أن كثيراً من التطبيقات تحصل على إقلاع أسرع واستهلاك ذاكرة أقل وحجم أصغر.
+3. **العرض (Render):** على خيط JavaScript ينفّذ React مكوناتك ويبني شجرة من العناصر. ولكل مكوّن أساسي مثل `<View>` أو `<Text>` ينشئ محرك العرض عقدة مقابلة بلغة C++، فتتكوّن ما يسميه التوثيق [الشجرة الظلية (shadow tree)](https://reactnative.dev/architecture/render-pipeline).
+4. **الاعتماد (Commit):** يحسب محرك العرض حجم كل عقدة وموضعها بمحرك التخطيط Yoga الذي يطبّق Flexbox. معظم الحساب يجري بلغة C++، أما النصوص فيقيسها النظام نفسه لأن كل نظام تشغيل يحدد أحجام النص بطريقته.
+5. **التركيب (Mount):** تتحول الشجرة بعد حساب التخطيط إلى عناصر Android وiOS حقيقية على خيط الواجهة، وهو بحسب [نموذج الخيوط](https://reactnative.dev/architecture/threading-model) الخيط الوحيد المسموح له بتعديل عناصر الواجهة الأصيلة.
+
+خيطان يحددان الأداء: **خيط JavaScript** يتقاسمه منطق العمل واستدعاءات الشبكة وعرض React، و**خيط الواجهة** يرسم العناصر ويحرّكها. الجوال يعرض 60 إطاراً في الثانية على الأقل، فلكل إطار [16.67 ملّي ثانية كحد أقصى](https://reactnative.dev/docs/performance). ومثال دليل الأداء نفسه: تغيير حالة يشغل خيط JavaScript لمدة 200 ملّي ثانية يُسقط 12 إطاراً، فتتجمد الحركات التي تديرها JavaScript أمام المستخدم.
+
+---
+
+## كيف تبدأ تطبيق React Native لأندرويد وiOS
+
+يوصي [دليل البدء الرسمي](https://reactnative.dev/docs/environment-setup) ببناء التطبيقات الجديدة باستخدام **إطار (framework)**، ويسمّي Expo تحديداً. الإطار يوفّر ما يحتاجه كل تطبيق تقريباً، مثل التنقل والوصول إلى واجهات النظام وإدارة الاعتماديات الأصيلة، فلا تضطر إلى تجميعه بنفسك. ويبدأ مشروع Expo جديد بأمر واحد:
+
+```bash
+npx create-expo-app@latest
+```
+
+ثم تختار طريقة تشغيله أثناء التطوير:
+
+- **Expo Go:** تطبيق تثبّته على جوالك لتجربة الكود فوراً. وتصفه Expo نفسها بأنه ساحة تجربة للطلاب والمتعلمين، و«غير مفيد لبناء مشاريع بمستوى الإنتاج».
+- **[نسخة تطوير (development build)](https://docs.expo.dev/develop/development-builds/introduction/):** تطبيقك أنت مبنياً مع أدوات المطوّر من Expo. وتصفها Expo بأنها «نسختك الخاصة من Expo Go»، تستطيع فيها استخدام أي مكتبة أصيلة وتغيير أي إعداد أصيل. وهذه ما تستخدمه تطبيقات الإنتاج.
+
+ويعمل React Native أيضاً بدون إطار، وهذا يناسب التطبيقات ذات القيود الخاصة أو الفرق التي تريد إدارة المشاريع الأصيلة بنفسها. ويحدد [دليل تجهيز بيئة التطوير](https://reactnative.dev/docs/set-up-your-environment) ما يحتاجه هذا المسار:
+
+| تريد أن | ما تحتاجه |
+|---|---|
+| تجرّب React Native | لا شيء مثبّت: الأمثلة التفاعلية في التوثيق داخل المتصفح، أو Expo Go على جوالك |
+| تبني لأندرويد | Windows أو macOS أو Linux. مع Expo: نسخة تطوير. وبدون إطار: Node.js 22.11 أو أحدث، وJDK 17، وAndroid Studio مع Android 15 SDK (API 35) |
+| تبني لـiOS | جهاز Mac عليه Xcode وCocoaPods، فالدليل ينص على أن «جهاز Mac مطلوب لبناء مشاريع iOS التي تحتوي كوداً أصيلاً». وبدون Mac: خدمة بناء سحابية مثل [Expo Build](https://docs.expo.dev/build/introduction/) التي تبني نسخ iOS على أجهزة macOS في سحابة Expo |
+
+ويقدّر الدليل نفسه نحو ساعة لتثبيت Android Studio أو Xcode وإعداده إن لم يكن لديك أي منهما، وينصح بـJDK 17 لأن الإصدارات الأعلى قد تسبب مشكلات.
+
 ---
 
 ## مميزات React Native
@@ -60,7 +116,7 @@ React Native إطار مفتوح المصدر من Meta مبني على مكتب
 - **خبرة الفريق قابلة لإعادة الاستخدام:** مطورو React للويب يعرفون مسبقاً نموذج المكونات والـhooks ومكتبات الحالة والأدوات.
 - **مشاركة منطق العمل** بين الويب والجوال (التحقق من المدخلات، نماذج البيانات، عملاء الـAPI).
 - **منظومة واسعة:** سجل npm ومكتبات ناضجة للتنقل والحالة والحركة.
-- **التحديث عبر الهواء (OTA):** يستطيع [EAS Update من Expo](https://docs.expo.dev/eas-update/introduction/) تحديث «الأجزاء غير الأصيلة» من التطبيق — JavaScript والتنسيق والصور — دون إرسال نسخة إلى المتجر. أما الكود الأصيل والاعتماديات الأصيلة وتغيير الأذونات وترقيات الـSDK فتحتاج نسخة جديدة، ويجب أن تلتزم التحديثات بإرشادات App Store وPlay Store.
+- **التحديث عبر الهواء (OTA):** تستطيع خدمة [Expo Update](https://docs.expo.dev/eas-update/introduction/) (واسمها السابق EAS Update) تحديث «الأجزاء غير الأصيلة» من التطبيق — JavaScript والتنسيق والصور — دون إرسال نسخة إلى المتجر. أما الكود الأصيل والاعتماديات الأصيلة وتغيير الأذونات وترقيات الـSDK فتحتاج نسخة جديدة، ويجب أن تلتزم التحديثات بإرشادات App Store وPlay Store.
 - **منفذ للكود الأصيل** لأي جزء يحتاج أداءً خاصاً أو واجهة نظام معيّنة.
 
 ---
@@ -70,9 +126,25 @@ React Native إطار مفتوح المصدر من Meta مبني على مكتب
 - **الرسوم والوسائط الثقيلة جداً:** الألعاب ثلاثية الأبعاد ومعالجة الفيديو المباشرة والرسوم اللحظية المعقدة يخدمها الكود الأصيل أو محرك ألعاب أفضل.
 - **الاعتماد على حزم خارجية:** بعض قدرات النظام لا تتوفر إلا عبر حزم مجتمعية قد تتأخر صيانتها.
 - **حجم التطبيق:** محرك JavaScript يُشحن داخل التطبيق، فالتطبيق الأدنى أكبر من نظيره الأصيل المجرّد.
-- **الترقيات:** الانتقال بين الإصدارات يحتاج عملاً مقصوداً — التحول في 0.82 مثلاً تطلّب أن تدعم كل مكتبة تستخدمها المعمارية الجديدة.
+- **الترقيات:** بعض الإصدارات تحتاج عملاً مقصوداً. التحول في 0.82 تطلّب أن تدعم كل مكتبة تستخدمها المعمارية الجديدة، والإصدار [0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87) جعل واجهة Strict TypeScript الافتراضية مع تغييرات كاسرة مقصودة، ورفع الحد الأدنى إلى Node.js 22 وAndroid Gradle Plugin 9 وKotlin 2.0. لكن الأمر يتحسن: الإصدارات 0.83 و0.86 و0.88 صدرت دون أي تغييرات كاسرة تمس المستخدم.
 - **ميزات النظام الجديدة تصل متأخرة:** قدرة جديدة في iOS قد تحتاج وحدة أصيلة قبل أن تستخدمها.
 - **RTL يحتاج انتباهاً:** واجهة [`I18nManager`](https://reactnative.dev/docs/i18nmanager) تتحكم في التخطيط من اليمين لليسار، لكن `allowRTL` و`forceRTL` لا يسريان إلا عند تشغيل التطبيق التالي، والتوثيق ينصح بعدم فرض RTL في الإنتاج. التطبيقات العربية أولاً يجب أن تخطط لذلك من البداية — راجع [دعم العربية وRTL في React Native](/ar/blog/react-native-rtl-arabic).
+
+---
+
+## أفضل ممارسات React Native
+
+هذه هي المعايير التي نطبّقها على أي قاعدة كود React Native، وكل منها مأخوذ من التوثيق الرسمي:
+
+- **ابدأ بإطار.** استخدم Expo ما لم يكن لديك سبب محدد لإدارة المشاريع الأصيلة بنفسك، كما يوصي [دليل البدء](https://reactnative.dev/docs/environment-setup).
+- **اكتب بـTypeScript.** المشاريع الجديدة تستخدمها افتراضياً. ومنذ 0.87 تُولَّد أنواع الواجهة العامة من كود React Native نفسه، والاستيراد العميق من المسارات الداخلية مثل `react-native/Libraries/*` صار خطأ أنواع. استورد من `react-native` مباشرة.
+- **تحقق من دعم كل مكتبة للمعمارية الجديدة** قبل إضافتها. فهي المعمارية الوحيدة منذ 0.82، والحزمة غير المصونة التي لا تدعم إلا الجسر عائق لا مجرد تحذير.
+- **قِس الأداء على نسخة release.** يوضح [دليل الأداء](https://reactnative.dev/docs/performance) أن خيط JavaScript يتأثر «بشدة» في وضع التطوير. واحذف استدعاءات `console.*` من نسخ الإنتاج أيضاً.
+- **اعرض القوائم الطويلة بـ`FlatList`،** الذي لا يحتفظ في الذاكرة إلا بالعناصر القريبة من الشاشة، واضبطه كما يشرح [دليل FlatList](https://reactnative.dev/docs/optimizing-flatlist-configuration): مثلاً تجنّب الدوال المجهولة في `renderItem` واضبط `windowSize`.
+- **أبعد العمل الثقيل عن خيط JavaScript،** وفضّل مكونات التنقل والحركات التي تعمل على خيط الواجهة الأصيل، مثل native stack navigator.
+- **ابنِ إمكانية الوصول (accessibility) من البداية.** [خصائص إمكانية الوصول](https://reactnative.dev/docs/accessibility) في React Native تربط عناصرك بقارئ VoiceOver في iOS وTalkBack في Android. اختبر على الاثنين لا على واحد فقط.
+- **رقِّ إصداراً واحداً في كل مرة.** توصي Expo بالانتقال بين إصدارات SDK واحداً تلو الآخر، والمشاريع بدون إطار تستطيع استخدام Upgrade Helper الذي يعرض كل ملف يتغير بين إصدارين ([الترقية إلى إصدارات جديدة](https://reactnative.dev/docs/upgrading)).
+- **خطّط لدعم الكتابة من اليمين لليسار مبكراً** إن كان التطبيق سيصدر بالعربية أو العبرية أو الفارسية، لأن اتجاه التخطيط لا يتغير إلا بعد إعادة تشغيل التطبيق.
 
 ---
 
@@ -124,6 +196,18 @@ React Native يحوّل مكوناتك إلى عناصر أصيلة ويناسب
 
 ## الأسئلة الشائعة
 
+### هل React Native لغة برمجة؟
+
+لا. React Native إطار عمل، وتكتب التطبيق بلغة JavaScript أو TypeScript، والمشاريع الجديدة تستخدم TypeScript افتراضياً. وحين تحتاج وحدة إلى كود خاص بالمنصة، يُكتب بلغة Kotlin أو Java على Android، وبلغة Swift أو Objective-C على iOS.
+
+### هل أحتاج جهاز Mac لبناء تطبيق React Native لـiOS؟
+
+لبناء كود iOS على جهازك نعم، فدليل التجهيز الرسمي ينص على أن «جهاز Mac مطلوب لبناء مشاريع iOS التي تحتوي كوداً أصيلاً». لكن يمكنك التطوير على Windows أو Linux والتجربة على iPhone عبر Expo Go، ثم بناء نسخة iOS بخدمة سحابية مثل Expo Build التي تبنيها على أجهزة macOS.
+
+### هل أستخدم Expo أم React Native بدون إطار؟
+
+لتطبيق جديد، يوصي فريق React Native باستخدام إطار ويسمّي Expo. ويكون العمل بدون إطار منطقياً حين يكون للتطبيق قيود لا يخدمها الإطار جيداً، أو حين يفضّل فريقك حل مسائل التنقل وواجهات النظام والاعتماديات بنفسه. وفي الحالتين يبقى التطبيق React Native، ومشاريع Expo تستطيع تضمين كود أصيل خاص عبر نسخ التطوير.
+
 ### هل ما زال React Native يستخدم الجسر (bridge)؟
 
 لا. منذ الإصدار 0.82 أصبحت المعمارية الجديدة هي الوحيدة، وتُتجاهل الإعدادات التي كانت تعيد تفعيل الجسر القديم. بعض واجهات المعمارية القديمة باقية في الكود للتوافق، وطبقات التوافق ستبقى في المستقبل المنظور، لكن التطبيقات تعمل على JSI ومحرك العرض الجديد.
@@ -134,7 +218,7 @@ React Native يحوّل مكوناتك إلى عناصر أصيلة ويناسب
 
 ### هل أستطيع نشر إصلاح دون مراجعة App Store أو Play Store؟
 
-جزئياً. عبر EAS Update من Expo تستطيع نشر تعديلات JavaScript والتنسيق والصور عبر الهواء. أما تعديل الكود الأصيل أو الاعتماديات الأصيلة أو الأذونات فيحتاج نسخة جديدة عبر المتاجر، ويجب أن تحترم التحديثات إرشادات المتاجر.
+جزئياً. عبر خدمة Expo Update تستطيع نشر تعديلات JavaScript والتنسيق والصور عبر الهواء. أما تعديل الكود الأصيل أو الاعتماديات الأصيلة أو الأذونات فيحتاج نسخة جديدة عبر المتاجر، ويجب أن تحترم التحديثات إرشادات المتاجر.
 
 ### كم تكلفة تطبيق React Native؟
 
